@@ -805,7 +805,7 @@ function saveJob(i){
   api('apiUpdateJob',ST.token,ST.siteId,j.code,{actualStart:v('jas'),actualFinish:v('jaf'),expectedFinish:v('jef'),pct:v('jpc'),remark:v('jrm'),delayReason:v('jdr'),delayAnalysis:v('jda')})
    .then(function(d){ closeModal(); refreshSite(d); toast('Saved'); }).catch(function(e){ showErr('je',e); });
 }
-function photoUpload(i){
+function photoUploadOld(i){
   var j=ST.site.jobs[i];
   api('apiPhotoTicket',ST.token,ST.siteId,j.code).then(function(url){ window.open(url,'_blank'); toast('Photo page opened in a new tab. Refresh here after saving.'); })
    .catch(function(e){ showErr('je',e); });
@@ -813,7 +813,7 @@ function photoUpload(i){
 function photoLink(i){
   var j=ST.site.jobs[i];
   modal('<h2>Paste photo link - '+esc(j.code)+'</h2><p class="muted">Upload the photo to your own Google Drive / Google Photos, set "Anyone with the link can view", and paste the link here.</p>'+
-    '<label>Photo link</label><input id="pl" placeholder="https://..."><label>Short note</label><input id="pc" maxlength="150">'+
+    '<label>Photo link</label><button class="btn sec" type="button" onclick="uploadInto('photos','pl')">Take / choose photo and upload</button> <input id="pl" placeholder="https://..."><label>Short note</label><input id="pc" maxlength="150">'+
     '<div id="pe" class="err"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="savePhotoLink(\''+esc(j.code)+'\')">Save</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
 }
 function savePhotoLink(code){ api('apiAddPhotoLink',ST.token,ST.siteId,code,v('pl'),v('pc')).then(function(d){ closeModal(); refreshSite(d); toast('Photo link saved'); }).catch(function(e){ showErr('pe',e); }); }
@@ -1296,7 +1296,7 @@ function tmPaint(){ var b=$('tmbox'); if(!b||!TM.d) return; var d=TM.d; var h='<
 function tmBlank(){ return {testCode:'CUBE_M20',source:'',mark:'',date:tmToday(),qty:6,extra:'',actCode:''}; }
 function tmNew(){ TM.rows=[tmBlank()]; TM.labOk=null; var dl=(TM.d.labs||[]).filter(function(l){ return l.active!=='NO'; }).map(function(l){ return '<option value="'+esc(l.name)+'">'; }).join('');
   modal('<div class="tm"><h3 style="margin-top:0">New test letter</h3><label>Testing lab (NABL-accredited lab or government engineering college)</label><input id="tm_lab" list="tm_labs" placeholder="Lab name" onchange="tmCheck()"><datalist id="tm_labs">'+dl+'</datalist>'+
-   '<label>NABL certificate no. (leave blank for government college)</label><input id="tm_cert" placeholder="e.g. TC-1234"><label>Lab city</label><input id="tm_city">'+
+   '<label>NABL certificate no. (leave blank for government college)</label><input id="tm_cert" placeholder="e.g. TC-1234"><label>Lab city</label><input id="tm_city"><label>Lab e-mail (the letter PDF is e-mailed here)</label><input id="tm_lemail" type="email" placeholder="lab@example.com">'+
    '<div id="tm_chk" style="margin:8px 0"></div><button class="btn small sec" onclick="tmCheck()">Check lab</button> <a href="'+esc(TM.d.nabl)+'" target="_blank">Verify on NABL site</a>'+
    '<h4>Samples</h4><div id="tm_rows"></div><button class="btn small sec" onclick="tmAddRow()">+ Add sample</button><div id="tm_err" style="color:#c00000;margin:8px 0"></div>'+
    '<div style="margin-top:10px"><button class="btn" onclick="tmSend(false)">Send letter to contractor</button> <button class="btn sec" onclick="tmSend(true)">Preview to me only</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div></div>'); tmRows(); }
@@ -1316,16 +1316,36 @@ function tmRows(){ var el=$('tm_rows'); if(!el) return; var groups={}; (TM.d.cat
      '<label>Extra details (e.g. bar dia and grade, brick class)</label><input value="'+esc(r.extra)+'" onchange="tmSet('+i+',\'extra\',this.value)">'+
      '<label>Activity this sample belongs to (auto from location)</label><select onchange="tmSet('+i+',\'actCode\',this.value)"><option value="">Auto / not matched</option>'+jobs.replace('value="'+r.actCode+'"','value="'+r.actCode+'" selected')+'</select>'+
      (TM.rows.length>1?'<div style="margin-top:6px"><button class="btn small sec" onclick="tmDelRow('+i+')">Remove</button></div>':'')+'</div>'; }).join(''); }
-function tmCheck(){ var n=($('tm_lab')||{}).value, c=($('tm_cert')||{}).value; if(!n) return; api('apiCheckLab',ST.token,n,c).then(function(r){ var ok=(r.status==='OK'||r.status==='GOVT'); TM.labOk=ok; var el=$('tm_chk'); if(el) el.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+(ok?'✔ ':'✖ ')+esc(r.msg)+'</span>'; }).catch(function(e){ showErr('tm_err',e); }); }
+function tmCheck(){ var n=($('tm_lab')||{}).value, c=($('tm_cert')||{}).value; if(!n) return; api('apiCheckLab',ST.token,n,c).then(function(r){ var ok=(r.status==='OK'||r.status==='GOVT'); TM.labOk=ok; var el=$('tm_chk'); if(el) el.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+(ok?'✔ ':'✖ ')+esc(r.msg)+'</span>'; var le=$('tm_lemail'); if(le&&!le.value&&r.lab&&r.lab.email) le.value=r.lab.email; }).catch(function(e){ showErr('tm_err',e); }); }
 function tmSend(preview){ var n=($('tm_lab')||{}).value; if(!n){ showErr('tm_err','Enter the lab name.'); return; }
-  api('apiIssueLetter',ST.token,ST.siteId,n,($('tm_cert')||{}).value,($('tm_city')||{}).value,TM.rows,!!preview).then(function(r){ if(preview){ toast('Preview sent to your e-mail'); return; } closeModal(); TM.d=r; tmPaint(); toast('Letter '+r.ref+' e-mailed to the contractor'); }).catch(function(e){ showErr('tm_err',e); }); }
-function tmRep(id,which){ TM.rep={id:id,which:which}; modal('<div class="tm"><h3 style="margin-top:0">Upload test report</h3><label>Link to the report (Google Drive / PDF link, starting with https://)</label><input id="tm_l" placeholder="https://drive.google.com/..."><label>Result in short (e.g. avg 28-day strength 27.5 N/mm2, pass)</label><input id="tm_r"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmRepSave()">Save report</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
+  api('apiIssueLetter',ST.token,ST.siteId,n,($('tm_cert')||{}).value,($('tm_city')||{}).value,TM.rows,!!preview,($('tm_lemail')||{}).value).then(function(r){ if(preview){ toast('Preview sent to your e-mail'); return; } closeModal(); TM.d=r; tmPaint(); toast('Letter '+r.ref+' e-mailed to the contractor'); }).catch(function(e){ showErr('tm_err',e); }); }
+function prepFile_(f,cb){
+  var rd=new FileReader();
+  if(/^image\//.test(f.type)){ rd.onload=function(){ var im=new Image(); im.onload=function(){ var sc=Math.min(1,1600/Math.max(im.width,im.height)); var cv=document.createElement('canvas'); cv.width=Math.round(im.width*sc); cv.height=Math.round(im.height*sc); cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); var d=cv.toDataURL('image/jpeg',0.8); cb(d.split(',')[1],'image/jpeg',f.name.replace(/\.[^.]+$/,'')+'.jpg'); }; im.src=rd.result; }; rd.readAsDataURL(f); }
+  else { rd.onload=function(){ cb(String(rd.result).split(',')[1],f.type||'application/octet-stream',f.name); }; rd.readAsDataURL(f); }
+}
+function uploadFile(cat,cb){
+  var inp=document.createElement('input'); inp.type='file'; inp.accept='image/*,application/pdf,.doc,.docx,.xls,.xlsx';
+  inp.onchange=function(){ var f=inp.files[0]; if(!f) return; if(f.size>25*1024*1024){ toast('File too large (max 25 MB)'); return; }
+    toast('Uploading, please wait...');
+    prepFile_(f,function(b64,mime,name){
+      api('apiUploadTicket',ST.token,ST.siteId,cat).then(function(t){
+        return fetch(t.url,{method:'POST',body:JSON.stringify({ticket:t.ticket,b64:b64,filename:name,mime:mime})}).then(function(r){ return r.json(); });
+      }).then(function(r){ if(!r.ok) throw new Error(r.error||'Upload failed'); cb(r.url); })
+      .catch(function(e){ toast('Upload failed: '+(e.message||e)); });
+    });
+  };
+  inp.click();
+}
+function uploadInto(cat,id){ uploadFile(cat,function(u){ var e=$(id); if(e) e.value=u; toast('Uploaded. Now tap Save.'); }); }
+function photoUpload(i){ var j=ST.site.jobs[i]; uploadFile('photos',function(u){ api('apiAddPhotoLink',ST.token,ST.siteId,j.code,u,'').then(function(d){ closeModal(); refreshSite(d); toast('Photo uploaded and saved'); }).catch(function(e){ showErr('je',e); }); }); }
+function tmRep(id,which){ TM.rep={id:id,which:which}; modal('<div class="tm"><h3 style="margin-top:0">Upload test report</h3><label>Link to the report (Google Drive / PDF link, starting with https://)</label><button class="btn sec" type="button" onclick="uploadInto('test','tm_l')">Upload report file</button> <input id="tm_l" placeholder="https://drive.google.com/..."><label>Result in short (e.g. avg 28-day strength 27.5 N/mm2, pass)</label><input id="tm_r"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmRepSave()">Save report</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
 function tmRepSave(){ api('apiAddTestReport',ST.token,ST.siteId,TM.rep.id,TM.rep.which,($('tm_l')||{}).value,($('tm_r')||{}).value,'').then(function(r){ closeModal(); TM.d=r; tmPaint(); toast('Report saved and linked to the final bill documents'); }).catch(function(e){ showErr('tm_err',e); }); }
 function tmLabs(){ var admin=(tmRole()==='ADMIN'||tmRole()==='OFFICER'); var h='<div class="tm"><h3 style="margin-top:0">Lab register</h3><div style="font-size:13px">Only labs listed here (or NIT / IIT / government colleges) can be used. NABL has no public list service, so verify each new lab on the NABL site using its certificate number, then add it here. <a href="'+esc(TM.d.nabl)+'" target="_blank">NABL verify</a> · <a href="'+esc(TM.d.nablDir)+'" target="_blank">NABL lab search</a></div>';
   (TM.d.labs||[]).forEach(function(l){ var st=l.active==='PENDING'?'<span class="chip a">Awaiting admin</span>':(l.active==='NO'?'<span class="chip r">Inactive</span>':(l.type==='Govt Institution'?'<span class="chip b">Govt institution</span>':(l.valid&&l.valid<tmToday()?'<span class="chip r">Expired</span>':'<span class="chip g">NABL valid</span>')));
-    h+='<div class="smp"><b>'+esc(l.name)+'</b> '+st+'<br><small>'+esc(l.city||'')+(l.cert?' · Cert '+esc(l.cert):'')+(l.valid?' · valid till '+tmDmy(l.valid):'')+'</small>'+(admin&&l.active==='PENDING'?'<div><button class="btn small" onclick="tmApprove(\''+esc(l.name).replace(/'/g,'')+'\',\'YES\')">Approve</button></div>':'')+'</div>'; });
-  h+='<h4>Add a lab</h4><label>Lab name</label><input id="tl_n"><label>Type</label><select id="tl_t"><option>NABL Lab</option><option>Govt Institution</option></select><label>NABL certificate no.</label><input id="tl_c"><label>Valid till (as on NABL site)</label><input id="tl_v" type="date"><label>City</label><input id="tl_ci"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmAddLab()">Save lab</button> <button class="btn sec" onclick="closeModal()">Close</button></div>'; modal(h); }
-function tmAddLab(){ api('apiAddLab',ST.token,($('tl_n')||{}).value,($('tl_t')||{}).value,($('tl_c')||{}).value,($('tl_v')||{}).value,($('tl_ci')||{}).value,'',ST.siteId).then(function(r){ TM.d=r; closeModal(); tmPaint(); toast('Lab saved'); }).catch(function(e){ showErr('tm_err',e); }); }
+    h+='<div class="smp"><b>'+esc(l.name)+'</b> '+st+'<br><small>'+esc(l.city||'')+(l.cert?' · Cert '+esc(l.cert):'')+(l.valid?' · valid till '+tmDmy(l.valid):'')+(l.email?' · '+esc(l.email):'')+'</small>'+(admin&&l.active==='PENDING'?'<div><button class="btn small" onclick="tmApprove(\''+esc(l.name).replace(/'/g,'')+'\',\'YES\')">Approve</button></div>':'')+'</div>'; });
+  h+='<h4>Add a lab</h4><label>Lab name</label><input id="tl_n"><label>Type</label><select id="tl_t"><option>NABL Lab</option><option>Govt Institution</option></select><label>NABL certificate no.</label><input id="tl_c"><label>Valid till (as on NABL site)</label><input id="tl_v" type="date"><label>City</label><input id="tl_ci"><label>Lab e-mail</label><input id="tl_e" type="email"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmAddLab()">Save lab</button> <button class="btn sec" onclick="closeModal()">Close</button></div>'; modal(h); }
+function tmAddLab(){ api('apiAddLab',ST.token,($('tl_n')||{}).value,($('tl_t')||{}).value,($('tl_c')||{}).value,($('tl_v')||{}).value,($('tl_ci')||{}).value,'',ST.siteId,($('tl_e')||{}).value).then(function(r){ TM.d=r; closeModal(); tmPaint(); toast('Lab saved'); }).catch(function(e){ showErr('tm_err',e); }); }
 function tmApprove(n,dec){ api('apiApproveLab',ST.token,n,dec).then(function(){ closeModal(); tmLoad(); toast('Lab updated'); }).catch(function(e){ toast(e.message||e); }); }
 function tmLoadBill(){ api('apiFinalBill',ST.token,ST.siteId).then(function(r){ TM.bill=r; tmPaintBill(); }).catch(function(e){ var b=$('tmbill'); if(b) b.innerHTML='<div class="card">'+esc(e.message||e)+'</div>'; }); }
 function tmPaintBill(){ var b=$('tmbill'); if(!b||!TM.bill) return; var rows=TM.bill.rows; var done=rows.filter(function(r){ return r.status!=='Pending'&&r.status!=='Returned'; }).length; var rev=(tmRole()==='ADMIN'||tmRole()==='OFFICER'||tmRole()==='TPI');
@@ -1335,7 +1355,7 @@ function tmPaintBill(){ var b=$('tmbill'); if(!b||!TM.bill) return; var rows=TM.
     h+='<div class="smp"><div>'+esc(r.no)+'. <b>'+esc(r.doc)+'</b> <span class="chip '+cl+'">'+esc(r.status)+'</span></div>'+(r.link?r.link.split('\n').map(function(l){ return '<div><a href="'+esc(l)+'" target="_blank">Open document</a></div>'; }).join(''):'')+(r.src?'<small>From test sample '+esc(r.src)+'</small>':'')+(r.note?'<div><small>Reviewer note: '+esc(r.note)+'</small></div>':'')+
      '<div style="margin-top:6px"><button class="btn small sec" onclick="tmBillSet('+r.no+')">'+(r.link?'Add / replace link':'Submit link')+'</button>'+(rev&&r.link?' <button class="btn small" onclick="tmBillRev('+r.no+',\'OK\')">Accept</button> <button class="btn small sec" onclick="tmBillRev('+r.no+',\'RETURN\')">Return</button>':'')+'</div></div>'; }); });
   b.innerHTML=h; }
-function tmBillSet(no){ TM.bno=no; modal('<div class="tm"><h3 style="margin-top:0">Submit document</h3><label>Link to the document (Google Drive / PDF, starting with https://)</label><input id="tb_l" placeholder="https://drive.google.com/..."><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmBillSave()">Save</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
+function tmBillSet(no){ TM.bno=no; modal('<div class="tm"><h3 style="margin-top:0">Submit document</h3><label>Link to the document (Google Drive / PDF, starting with https://)</label><button class="btn sec" type="button" onclick="uploadInto('bill','tb_l')">Upload document file</button> <input id="tb_l" placeholder="https://drive.google.com/..."><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmBillSave()">Save</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
 function tmBillSave(){ api('apiFinalBillSet',ST.token,ST.siteId,TM.bno,($('tb_l')||{}).value).then(function(r){ closeModal(); TM.bill=r; tmPaintBill(); toast('Document saved'); }).catch(function(e){ showErr('tm_err',e); }); }
 function tmBillRev(no,dec){ var note=dec==='RETURN'?prompt('Reason for returning this document'):''; if(dec==='RETURN'&&!note) return; api('apiFinalBillReview',ST.token,ST.siteId,no,dec,note||'').then(function(r){ TM.bill=r; tmPaintBill(); }).catch(function(e){ toast(e.message||e); }); }
 </script>

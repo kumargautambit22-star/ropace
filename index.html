@@ -857,7 +857,7 @@ function addDefect(code){
    '<div class="row"><div><label>Severity</label><select id="ds"><option>Minor</option><option>Major</option><option>Critical</option></select></div><div><label>Rectify by (blank = default for severity)</label><input type="date" id="dd"></div></div>'+
    '<label>Defect - what is wrong</label><textarea id="dt"></textarea>'+
    '<label>Exact location / details</label><input id="dl">'+
-   '<div class="row"><div><label>Time lost due to this (days, if known)</label><input type="number" min="0" id="dr"></div><div><label>Photo link (optional)</label><input id="dp" placeholder="https://..."></div></div>'+
+   '<div class="row"><div><label>Time lost due to this (days, if known)</label><input type="number" min="0" id="dr"></div><div><label>Photo link (optional)</label><button class="btn sec" type="button" onclick="uploadInto('defect','dp')">Take / choose photo and upload</button> <input id="dp" placeholder="https://..."></div></div>'+
    '<div id="de" class="err"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveDefect()">Save and inform contractor</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
 }
 function saveDefect(){
@@ -866,7 +866,7 @@ function saveDefect(){
 }
 function rectDefect(id){
   modal('<h2>Mark defect as rectified</h2><p class="muted">Write what was done. The TPI / officer will check at site and close it. Reminders continue until it is verified.</p>'+
-   '<label>Rectification done</label><textarea id="rr"></textarea><label>Photo link (optional)</label><input id="rp" placeholder="https://...">'+
+   '<label>Rectification done</label><textarea id="rr"></textarea><label>Photo link (optional)</label><button class="btn sec" type="button" onclick="uploadInto('defect','rp')">Take / choose photo and upload</button> <input id="rp" placeholder="https://...">'+
    '<div id="re" class="err"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="doRect(\''+esc(id)+'\')">Submit</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
 }
 function doRect(id){ api('apiRectifyDefect',ST.token,id,v('rr'),v('rp')).then(function(d){ closeModal(); refreshSite(d); toast('Marked as rectified. Sent for verification.'); }).catch(function(e){ showErr('re',e); }); }
@@ -988,7 +988,7 @@ function addHind(){
   modal('<h2>Enter hindrance</h2><div class="row"><div><label>From date</label><input type="date" id="hf"></div><div><label>To date</label><input type="date" id="ht"></div></div>'+
    '<label>Cause</label><select id="hc"><option value="">-- select --</option>'+(L['Hindrance Cause']||[]).map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('')+'</select>'+
    '<label>Work affected (Work Nos, e.g. T1, B2)</label><input id="hw">'+
-   '<label>Details - what happened, who was informed, any letter / e-mail reference</label><textarea id="hd"></textarea>'+
+   '<label>Details - what happened, who was informed, any letter / e-mail reference</label><textarea id="hd"></textarea><button class="btn sec" type="button" onclick="uploadAppend('hindrance','hd')">Upload supporting document (letter / e-mail / photo)</button>'+
    '<div id="he" class="err"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveHind()">Submit for approval</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
 }
 function saveHind(){ api('apiAddHindrance',ST.token,ST.siteId,{from:v('hf'),to:v('ht'),cause:v('hc'),codes:v('hw'),details:v('hd')}).then(function(d){ closeModal(); refreshSite(d); toast('Sent to admin for approval'); }).catch(function(e){ showErr('he',e); }); }
@@ -1337,6 +1337,7 @@ function uploadFile(cat,cb){
   };
   inp.click();
 }
+function uploadAppend(cat,id){ uploadFile(cat,function(u){ var e=$(id); if(e) e.value=(e.value?e.value+"\n":"")+"Document: "+u; toast("Uploaded and added to details"); }); }
 function uploadInto(cat,id){ uploadFile(cat,function(u){ var e=$(id); if(e) e.value=u; toast('Uploaded. Now tap Save.'); }); }
 function photoUpload(i){ var j=ST.site.jobs[i]; uploadFile('photos',function(u){ api('apiAddPhotoLink',ST.token,ST.siteId,j.code,u,'').then(function(d){ closeModal(); refreshSite(d); toast('Photo uploaded and saved'); }).catch(function(e){ showErr('je',e); }); }); }
 function tmRep(id,which){ TM.rep={id:id,which:which}; modal('<div class="tm"><h3 style="margin-top:0">Upload test report</h3><label>Link to the report (Google Drive / PDF link, starting with https://)</label><button class="btn sec" type="button" onclick="uploadInto('test','tm_l')">Upload report file</button> <input id="tm_l" placeholder="https://drive.google.com/..."><label>Result in short (e.g. avg 28-day strength 27.5 N/mm2, pass)</label><input id="tm_r"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmRepSave()">Save report</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }

@@ -587,13 +587,13 @@ function origLine(j){ if(!j.origFinish) return ''; var fc=dnum(j.actualFinish)||
 function benchCard(d){ var sm=d.sm||{}, bd=+sm.beyondEnd>0; return '<div class="card"><b>Contract benchmark</b><div class="muted">Contractual completion date: <b>'+dshow(sm.newEnd)+'</b> ('+(d.site['Contract Days']||105)+' days). Expected finish at present pace: <b>'+dshow(sm.forecastFinish)+'</b> &middot; '+(bd?'<b style="color:var(--red)">'+sm.beyondEnd+' day(s) beyond the contractual date</b>':'within the contractual date')+'. Each activity below shows its original (contract) plan dates and the delay against them.</div></div>'; }
 function tWork(d){ return benchCard(d)+changesCard(d)+tWork0(d); }
 
-var TABS=[['summary','Summary'],['mis','MIS report'],['work','Work list'],['chart','Bar chart'],['hind','Hindrances'],['defects','Defects'],['photos','Photos'],['history','History'],['plan','Plan'],['admin','Site settings']];
+var TABS=[['summary','Summary'],['mis','MIS report'],['work','Work list'],['chart','Bar chart'],['hind','Hindrances'],['defects','Defects'],['tests','Material tests'],['bill','Final bill docs'],['photos','Photos'],['history','History'],['plan','Plan'],['admin','Site settings']];
 function renderSite(){
   var d=ST.site, s=d.site;
   var banner=s['Status']==='Pending Approval'?'<div class="card" style="border-left:5px solid var(--amber)"><b>This site is waiting for IOCL approval.</b> (added by '+esc(s['Created By']||'-')+')'+(can('officer')?'<div style="margin-top:8px"><button class="btn small" onclick="reviewSite(\''+esc(s['Site ID'])+'\',\'approve\')">Accept site</button> <button class="btn small sec" onclick="reviewSite(\''+esc(s['Site ID'])+'\',\'reject\')">Reject</button></div>':'<div class="muted">Updates can start after an IOCL officer accepts it.</div>')+'</div>':s['Status']==='Rejected'?'<div class="card" style="border-left:5px solid var(--red)"><b>This site was rejected.</b> See the History tab for the reason.</div>':'';
   banner+=planBanner(d);
   var tabs='<div class="tabs">'+TABS.filter(function(t){ return t[0]==='admin'?can('officer'):((role()==='CONTRACTOR'&&t[0]==='history')?false:true); }).map(function(t){ return '<button class="'+(ST.tab===t[0]?'on':'')+'" onclick="ST.tab=\''+t[0]+'\';renderSite()">'+t[1]+'</button>'; }).join('')+'</div>';
-  var body={summary:tSummary,mis:tMis,work:tWork,chart:tChart,hind:tHind,defects:tDefects,photos:tPhotos,history:tHistory,plan:tPlan,admin:tAdmin}[ST.tab]||tSummary;
+  var body={summary:tSummary,mis:tMis,work:tWork,chart:tChart,hind:tHind,defects:tDefects,tests:tTests,bill:tBill,photos:tPhotos,history:tHistory,plan:tPlan,admin:tAdmin}[ST.tab]||tSummary;
   shell(s['RO Name'], s['Site ID']+' · '+(s['Contractor Name']||''), banner+tabs+body(d), 'home()');
 }
 
@@ -1262,5 +1262,82 @@ var g=bar.querySelector('#ingo');if(g)g.onclick=function(){if(dp){dp.prompt();dp
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
 window.addEventListener('appinstalled',function(){bar.style.display='none';});
 document.body.appendChild(bar);draw();setTimeout(function(){bar.style.display='block';},1800);
-})();</script></body>
+})();</script><style id="tm-css">
+.tm label{display:block;font-size:12px;font-weight:600;margin:8px 0 3px;color:#444}
+.tm input,.tm select,.tm textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #bbb;border-radius:8px;font-size:16px;background:#fff}
+.tm .row{border:1px solid #dde3ee;border-radius:10px;padding:8px 10px;margin:8px 0;background:#f8fafd}
+.tm .chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;color:#fff}
+.tm .g{background:#2e7d32}.tm .a{background:#b26a00}.tm .r{background:#c00000}.tm .b{background:#1f3864}
+.tm .smp{border:1px solid #dde3ee;border-radius:10px;padding:10px;margin:8px 0;background:#fff}
+.tm .smp small{color:#555}
+.tm .ok{color:#2e7d32;font-weight:700}.tm .bad{color:#c00000;font-weight:700}
+</style>
+<script id="tm-js">
+var TM={d:null,rows:[],bill:null};
+function tmRole(){ return String(role()).toUpperCase(); }
+function tmCanIssue(){ var r=tmRole(); return r==='ADMIN'||r==='OFFICER'||r==='TPI'; }
+function tmDmy(s){ if(!s) return '-'; var p=String(s).split('-'); return p.length===3?p[2]+'-'+p[1]+'-'+p[0]:s; }
+function tmToday(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function tmCat(code){ var c=(TM.d&&TM.d.cat)||[]; for(var i=0;i<c.length;i++) if(c[i].code===code) return c[i]; return null; }
+function tTests(d){ setTimeout(tmLoad,0); return '<div class="tm" id="tmbox"><div class="card">Loading material tests...</div></div>'; }
+function tBill(d){ setTimeout(tmLoadBill,0); return '<div class="tm" id="tmbill"><div class="card">Loading final bill documents...</div></div>'; }
+function tmLoad(){ api('apiTestBoot',ST.token,ST.siteId).then(function(r){ TM.d=r; tmPaint(); }).catch(function(e){ var b=$('tmbox'); if(b) b.innerHTML='<div class="card">'+esc(e.message||e)+'</div>'; }); }
+function tmStatus(s){ var t=tmToday(); var st=String(s['Report Status']); if(st==='Uploaded') return '<span class="chip g">Report uploaded</span>';
+  var due=String(s['Report Due']||''); var late=due&&due<t; return late?'<span class="chip r">Report overdue</span>':'<span class="chip a">'+esc(st)+'</span>'; }
+function tmPaint(){ var b=$('tmbox'); if(!b||!TM.d) return; var d=TM.d; var h='<div class="card"><h3 style="margin-top:0">Material testing</h3><div style="font-size:13px;color:#444">Test letters are e-mailed straight to the contractor ('+esc(d.site.contractor||'')+') with a copy to the Engineer-in-Charge, TPI and officers. Reports uploaded here go automatically into the Final bill documents.</div><div style="margin-top:10px">'+
+  (tmCanIssue()?'<button class="btn" onclick="tmNew()">New test letter</button> ':'')+'<button class="btn sec" onclick="tmLabs()">Lab register</button></div></div>';
+  var sm=(d.samples||[]).slice().reverse();
+  if(!sm.length) h+='<div class="card">No samples yet.</div>';
+  sm.forEach(function(s){ var cube=(tmCat(s['Test Code'])||{}).cube;
+    h+='<div class="smp"><div><b>'+esc(s['Test Name'])+'</b> '+tmStatus(s)+'</div><small>'+esc(s['Sample ID'])+' · Ref '+esc(s['Ref No'])+'</small><div style="margin-top:4px">Taken from: <b>'+esc(s['Source / Location'])+'</b> ('+esc(s['Sample Mark']||'-')+') on '+tmDmy(s['Sampling Date'])+'<br>Activity: <b>'+esc(s['Activity Code']?s['Activity Code']+' - '+s['Activity']:'not matched')+'</b><br>Lab: '+esc(s['Lab'])+' <small>('+esc(s['Lab Status'])+')</small><br>Report due: <b>'+tmDmy(s['Report Due'])+'</b>'+(s['Report Due 7d']?' (7-day: '+tmDmy(s['Report Due 7d'])+')':'')+'</div>'+
+    (s['Report Link 7d']?'<div><a href="'+esc(String(s['Report Link 7d']))+'" target="_blank">7-day report</a></div>':'')+(s['Report Link']?'<div><a href="'+esc(String(s['Report Link']))+'" target="_blank">Test report</a>'+(s['Result']?' · Result: '+esc(s['Result']):'')+'</div>':'')+
+    '<div style="margin-top:6px">'+(cube&&!s['Report Link 7d']?'<button class="btn small sec" onclick="tmRep(\''+esc(s['Sample ID'])+'\',\'7\')">Upload 7-day report</button> ':'')+'<button class="btn small" onclick="tmRep(\''+esc(s['Sample ID'])+'\',\'28\')">'+(cube?'Upload 28-day report':'Upload report')+'</button></div></div>'; });
+  b.innerHTML=h; }
+function tmBlank(){ return {testCode:'CUBE_M20',source:'',mark:'',date:tmToday(),qty:6,extra:'',actCode:''}; }
+function tmNew(){ TM.rows=[tmBlank()]; TM.labOk=null; var dl=(TM.d.labs||[]).filter(function(l){ return l.active!=='NO'; }).map(function(l){ return '<option value="'+esc(l.name)+'">'; }).join('');
+  modal('<div class="tm"><h3 style="margin-top:0">New test letter</h3><label>Testing lab (NABL-accredited lab or government engineering college)</label><input id="tm_lab" list="tm_labs" placeholder="Lab name" onchange="tmCheck()"><datalist id="tm_labs">'+dl+'</datalist>'+
+   '<label>NABL certificate no. (leave blank for government college)</label><input id="tm_cert" placeholder="e.g. TC-1234"><label>Lab city</label><input id="tm_city">'+
+   '<div id="tm_chk" style="margin:8px 0"></div><button class="btn small sec" onclick="tmCheck()">Check lab</button> <a href="'+esc(TM.d.nabl)+'" target="_blank">Verify on NABL site</a>'+
+   '<h4>Samples</h4><div id="tm_rows"></div><button class="btn small sec" onclick="tmAddRow()">+ Add sample</button><div id="tm_err" style="color:#c00000;margin:8px 0"></div>'+
+   '<div style="margin-top:10px"><button class="btn" onclick="tmSend(false)">Send letter to contractor</button> <button class="btn sec" onclick="tmSend(true)">Preview to me only</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div></div>'); tmRows(); }
+function tmAddRow(){ TM.rows.push(tmBlank()); tmRows(); }
+function tmDelRow(i){ TM.rows.splice(i,1); if(!TM.rows.length) TM.rows.push(tmBlank()); tmRows(); }
+function tmSet(i,k,val){ TM.rows[i][k]=val; if(k==='testCode'){ var c=tmCat(val); TM.rows[i].qty=c?c.qty:1; tmRows(); } }
+function tmInfer(i){ var r=TM.rows[i]; if(!r.source) return; api('apiInferActivity',ST.token,ST.siteId,r.source+' '+r.mark,r.testCode).then(function(x){ if(x&&x.code){ r.actCode=x.code; tmRows(); } }).catch(function(){}); }
+function tmRows(){ var el=$('tm_rows'); if(!el) return; var groups={}; (TM.d.cat||[]).forEach(function(c){ (groups[c.group]=groups[c.group]||[]).push(c); });
+  var jobs=(TM.d.jobs||[]).map(function(j){ return '<option value="'+esc(j.code)+'">'+esc(j.code+' - '+j.name)+'</option>'; }).join('');
+  el.innerHTML=TM.rows.map(function(r,i){ var c=tmCat(r.testCode)||{};
+    var opts=Object.keys(groups).map(function(g){ return '<optgroup label="'+esc(g)+'">'+groups[g].map(function(x){ return '<option value="'+x.code+'"'+(x.code===r.testCode?' selected':'')+'>'+esc(x.name)+'</option>'; }).join('')+'</optgroup>'; }).join('');
+    return '<div class="row"><label>Test / material</label><select onchange="tmSet('+i+',\'testCode\',this.value)">'+opts+'</select><small>'+esc(c.qtyNote||'')+'</small>'+
+     '<label>Sample taken from (location / element)</label><input value="'+esc(r.source)+'" placeholder="e.g. Tank raft concrete" onchange="tmSet('+i+',\'source\',this.value);tmInfer('+i+')">'+
+     '<label>Sample mark</label><input value="'+esc(r.mark)+'" placeholder="e.g. Tank raft 05.01.25" onchange="tmSet('+i+',\'mark\',this.value)">'+
+     '<label>'+(c.cube?'Casting date':'Sampling date')+'</label><input type="date" value="'+esc(r.date)+'" max="'+tmToday()+'" onchange="tmSet('+i+',\'date\',this.value)">'+
+     '<label>Quantity</label><input type="number" value="'+esc(r.qty)+'" onchange="tmSet('+i+',\'qty\',this.value)">'+
+     '<label>Extra details (e.g. bar dia and grade, brick class)</label><input value="'+esc(r.extra)+'" onchange="tmSet('+i+',\'extra\',this.value)">'+
+     '<label>Activity this sample belongs to (auto from location)</label><select onchange="tmSet('+i+',\'actCode\',this.value)"><option value="">Auto / not matched</option>'+jobs.replace('value="'+r.actCode+'"','value="'+r.actCode+'" selected')+'</select>'+
+     (TM.rows.length>1?'<div style="margin-top:6px"><button class="btn small sec" onclick="tmDelRow('+i+')">Remove</button></div>':'')+'</div>'; }).join(''); }
+function tmCheck(){ var n=($('tm_lab')||{}).value, c=($('tm_cert')||{}).value; if(!n) return; api('apiCheckLab',ST.token,n,c).then(function(r){ var ok=(r.status==='OK'||r.status==='GOVT'); TM.labOk=ok; var el=$('tm_chk'); if(el) el.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+(ok?'✔ ':'✖ ')+esc(r.msg)+'</span>'; }).catch(function(e){ showErr('tm_err',e); }); }
+function tmSend(preview){ var n=($('tm_lab')||{}).value; if(!n){ showErr('tm_err','Enter the lab name.'); return; }
+  api('apiIssueLetter',ST.token,ST.siteId,n,($('tm_cert')||{}).value,($('tm_city')||{}).value,TM.rows,!!preview).then(function(r){ if(preview){ toast('Preview sent to your e-mail'); return; } closeModal(); TM.d=r; tmPaint(); toast('Letter '+r.ref+' e-mailed to the contractor'); }).catch(function(e){ showErr('tm_err',e); }); }
+function tmRep(id,which){ TM.rep={id:id,which:which}; modal('<div class="tm"><h3 style="margin-top:0">Upload test report</h3><label>Link to the report (Google Drive / PDF link, starting with https://)</label><input id="tm_l" placeholder="https://drive.google.com/..."><label>Result in short (e.g. avg 28-day strength 27.5 N/mm2, pass)</label><input id="tm_r"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmRepSave()">Save report</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
+function tmRepSave(){ api('apiAddTestReport',ST.token,ST.siteId,TM.rep.id,TM.rep.which,($('tm_l')||{}).value,($('tm_r')||{}).value,'').then(function(r){ closeModal(); TM.d=r; tmPaint(); toast('Report saved and linked to the final bill documents'); }).catch(function(e){ showErr('tm_err',e); }); }
+function tmLabs(){ var admin=(tmRole()==='ADMIN'||tmRole()==='OFFICER'); var h='<div class="tm"><h3 style="margin-top:0">Lab register</h3><div style="font-size:13px">Only labs listed here (or NIT / IIT / government colleges) can be used. NABL has no public list service, so verify each new lab on the NABL site using its certificate number, then add it here. <a href="'+esc(TM.d.nabl)+'" target="_blank">NABL verify</a> · <a href="'+esc(TM.d.nablDir)+'" target="_blank">NABL lab search</a></div>';
+  (TM.d.labs||[]).forEach(function(l){ var st=l.active==='PENDING'?'<span class="chip a">Awaiting admin</span>':(l.active==='NO'?'<span class="chip r">Inactive</span>':(l.type==='Govt Institution'?'<span class="chip b">Govt institution</span>':(l.valid&&l.valid<tmToday()?'<span class="chip r">Expired</span>':'<span class="chip g">NABL valid</span>')));
+    h+='<div class="smp"><b>'+esc(l.name)+'</b> '+st+'<br><small>'+esc(l.city||'')+(l.cert?' · Cert '+esc(l.cert):'')+(l.valid?' · valid till '+tmDmy(l.valid):'')+'</small>'+(admin&&l.active==='PENDING'?'<div><button class="btn small" onclick="tmApprove(\''+esc(l.name).replace(/'/g,'')+'\',\'YES\')">Approve</button></div>':'')+'</div>'; });
+  h+='<h4>Add a lab</h4><label>Lab name</label><input id="tl_n"><label>Type</label><select id="tl_t"><option>NABL Lab</option><option>Govt Institution</option></select><label>NABL certificate no.</label><input id="tl_c"><label>Valid till (as on NABL site)</label><input id="tl_v" type="date"><label>City</label><input id="tl_ci"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmAddLab()">Save lab</button> <button class="btn sec" onclick="closeModal()">Close</button></div>'; modal(h); }
+function tmAddLab(){ api('apiAddLab',ST.token,($('tl_n')||{}).value,($('tl_t')||{}).value,($('tl_c')||{}).value,($('tl_v')||{}).value,($('tl_ci')||{}).value,'',ST.siteId).then(function(r){ TM.d=r; closeModal(); tmPaint(); toast('Lab saved'); }).catch(function(e){ showErr('tm_err',e); }); }
+function tmApprove(n,dec){ api('apiApproveLab',ST.token,n,dec).then(function(){ closeModal(); tmLoad(); toast('Lab updated'); }).catch(function(e){ toast(e.message||e); }); }
+function tmLoadBill(){ api('apiFinalBill',ST.token,ST.siteId).then(function(r){ TM.bill=r; tmPaintBill(); }).catch(function(e){ var b=$('tmbill'); if(b) b.innerHTML='<div class="card">'+esc(e.message||e)+'</div>'; }); }
+function tmPaintBill(){ var b=$('tmbill'); if(!b||!TM.bill) return; var rows=TM.bill.rows; var done=rows.filter(function(r){ return r.status!=='Pending'&&r.status!=='Returned'; }).length; var rev=(tmRole()==='ADMIN'||tmRole()==='OFFICER'||tmRole()==='TPI');
+  var h='<div class="card"><h3 style="margin-top:0">Final bill documents</h3><div><b>'+done+' of '+rows.length+'</b> documents submitted. Test reports uploaded in <i>Material tests</i> appear here automatically ("Auto-linked"), so nothing is submitted twice.</div></div>';
+  var cats={}; rows.forEach(function(r){ (cats[r.cat]=cats[r.cat]||[]).push(r); });
+  Object.keys(cats).forEach(function(c){ h+='<h4 style="margin:12px 4px 4px">'+esc(c)+'</h4>'; cats[c].forEach(function(r){ var cl=(r.status==='Accepted'||r.status==='Auto-linked'||r.status==='Submitted')?'g':(r.status==='Returned'?'r':'a');
+    h+='<div class="smp"><div>'+esc(r.no)+'. <b>'+esc(r.doc)+'</b> <span class="chip '+cl+'">'+esc(r.status)+'</span></div>'+(r.link?r.link.split('\n').map(function(l){ return '<div><a href="'+esc(l)+'" target="_blank">Open document</a></div>'; }).join(''):'')+(r.src?'<small>From test sample '+esc(r.src)+'</small>':'')+(r.note?'<div><small>Reviewer note: '+esc(r.note)+'</small></div>':'')+
+     '<div style="margin-top:6px"><button class="btn small sec" onclick="tmBillSet('+r.no+')">'+(r.link?'Add / replace link':'Submit link')+'</button>'+(rev&&r.link?' <button class="btn small" onclick="tmBillRev('+r.no+',\'OK\')">Accept</button> <button class="btn small sec" onclick="tmBillRev('+r.no+',\'RETURN\')">Return</button>':'')+'</div></div>'; }); });
+  b.innerHTML=h; }
+function tmBillSet(no){ TM.bno=no; modal('<div class="tm"><h3 style="margin-top:0">Submit document</h3><label>Link to the document (Google Drive / PDF, starting with https://)</label><input id="tb_l" placeholder="https://drive.google.com/..."><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmBillSave()">Save</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
+function tmBillSave(){ api('apiFinalBillSet',ST.token,ST.siteId,TM.bno,($('tb_l')||{}).value).then(function(r){ closeModal(); TM.bill=r; tmPaintBill(); toast('Document saved'); }).catch(function(e){ showErr('tm_err',e); }); }
+function tmBillRev(no,dec){ var note=dec==='RETURN'?prompt('Reason for returning this document'):''; if(dec==='RETURN'&&!note) return; api('apiFinalBillReview',ST.token,ST.siteId,no,dec,note||'').then(function(r){ TM.bill=r; tmPaintBill(); }).catch(function(e){ toast(e.message||e); }); }
+</script>
+</body>
 </html>

@@ -1332,7 +1332,7 @@ function tmLoad(){ api('apiTestBoot',ST.token,ST.siteId).then(function(r){ TM.d=
 function tmStatus(s){ var t=tmToday(); var st=String(s['Report Status']); if(st==='Uploaded') return '<span class="chip g">Report uploaded</span>';
   var due=String(s['Report Due']||''); var late=due&&due<t; return late?'<span class="chip r">Report overdue</span>':'<span class="chip a">'+esc(st)+'</span>'; }
 function tmPaint(){ var b=$('tmbox'); if(!b||!TM.d) return; var d=TM.d; var h='<div class="card"><h3 style="margin-top:0">Material testing</h3><div style="font-size:13px;color:#444">Test letters are e-mailed straight to the contractor ('+esc(d.site.contractor||'')+') with a copy to the Engineer-in-Charge, TPI and officers. Reports uploaded here go automatically into the Final bill documents.</div><div style="margin-top:10px">'+
-  (tmCanIssue()?'<button class="btn" onclick="tmNew()">New test letter</button> ':'')+'<button class="btn sec" onclick="tmLabs()">Lab register</button></div></div>';
+  (tmCanIssue()?'<button class="btn" onclick="tmNew()">New test letter</button> <button class="btn sec" onclick="tmSample(0)">Sample letter preview</button> ':'')+'<button class="btn sec" onclick="tmLabs()">Lab register</button></div></div>';
   var sm=(d.samples||[]).slice().reverse();
   if(!sm.length) h+='<div class="card">No samples yet.</div>';
   sm.forEach(function(s){ var cube=(tmCat(s['Test Code'])||{}).cube;
@@ -1365,6 +1365,14 @@ function tmRows(){ var el=$('tm_rows'); if(!el) return; var groups={}; (TM.d.cat
      '<label>Activity this sample belongs to (auto from location)</label><select onchange="tmSet('+i+',\'actCode\',this.value)"><option value="">Auto / not matched</option>'+jobs.replace('value="'+r.actCode+'"','value="'+r.actCode+'" selected')+'</select>'+
      (TM.rows.length>1?'<div style="margin-top:6px"><button class="btn small sec" onclick="tmDelRow('+i+')">Remove</button></div>':'')+'</div>'; }).join(''); }
 function tmCheck(){ var n=($('tm_lab')||{}).value, c=($('tm_cert')||{}).value; if(!n) return; api('apiCheckLab',ST.token,n,c).then(function(r){ var ok=(r.status==='OK'||r.status==='GOVT'); TM.labOk=ok; var el=$('tm_chk'); if(el) el.innerHTML='<span class="'+(ok?'ok':'bad')+'">'+(ok?'✔ ':'✖ ')+esc(r.msg)+'</span>'; var le=$('tm_lemail'); if(le&&!le.value&&r.lab&&r.lab.email) le.value=r.lab.email; }).catch(function(e){ showErr('tm_err',e); }); }
+function tmSample(mail){
+  toast(mail?'Sending sample letter to your e-mail...':'Preparing sample letter...');
+  api('apiSampleLetter',ST.token,ST.siteId,!!mail).then(function(r){
+    if(mail){ toast('Sample letter e-mailed to you'); return; }
+    modal('<div class="tm"><h3 style="margin-top:0">Sample test letter (preview)</h3><div class="muted" style="margin-bottom:6px">Dummy data only - nothing is issued or e-mailed to anyone. Check the letterhead, wording and signature.</div><iframe id="tm_sfr" style="width:100%;height:60vh;border:1px solid #ccd;background:#fff"></iframe><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" onclick="tmSample(1)">E-mail PDF to me</button><button class="btn sec" onclick="closeModal()">Close</button></div></div>');
+    var fr=$('tm_sfr'); if(fr) fr.srcdoc=r.html;
+  }).catch(function(e){ toast(e.message||String(e)); });
+}
 function tmSend(preview){ var n=($('tm_lab')||{}).value; if(!n){ showErr('tm_err','Enter the lab name.'); return; }
   api('apiIssueLetter',ST.token,ST.siteId,n,($('tm_cert')||{}).value,($('tm_city')||{}).value,TM.rows,!!preview,($('tm_lemail')||{}).value,($('tm_ldate')||{}).value).then(function(r){ if(preview){ toast('Preview sent to your e-mail'); return; } closeModal(); TM.d=r; tmPaint(); toast('Letter '+r.ref+' e-mailed to the contractor'); }).catch(function(e){ showErr('tm_err',e); }); }
 function prepFile_(f,cb){

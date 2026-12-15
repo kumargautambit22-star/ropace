@@ -280,7 +280,7 @@ function staleHome(){
   return '<div class="card" style="border-left:5px solid var(--red)"><b style="color:var(--red)">'+l.length+' activit'+(l.length===1?'y is':'ies are')+' not updated although the date has passed</b><div style="margin-top:6px">'+Object.keys(by).map(function(id){ return '<a href="#" onclick="ST.tab=\'work\';openSite(\''+id+'\');return false" style="margin-right:14px"><b>'+esc(by[id].ro)+'</b>: '+by[id].n+'</a>'; }).join('')+'</div></div>';
 }
 /* ===== MIS report types ===== */
-var MIS_REPS=[['prog','Project progress'],['exec','Executive summary'],['cause','Delay build-up vs contract'],['delay','Delay analysis'],['look','Look-ahead 14 days'],['pend','Pending activities'],['upd','Update compliance'],['reg','Hindrance & defect register'],['fin','Financial exposure']];
+var MIS_REPS=[['prog','Project progress'],['exec','Executive summary'],['cause','Delay build-up vs contract'],['delay','Delay analysis'],['look','Look-ahead 14 days'],['pend','Pending activities'],['upd','Update compliance'],['reg','Hindrance & defect register'],['fin','Financial exposure'],['mtest','Material tests'],['agency','Approved agencies']];
 function misChips(cur,list,fn){ return '<div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">'+list.map(function(x){ return '<button class="btn small '+(x[0]===cur?'':'sec')+'" onclick="'+fn+'(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'; }
 function misHead(d,title){ return '<div class="printhead"><img src="'+LOGO+'" alt="" style="height:46px;vertical-align:middle;margin-right:10px"><b style="font-size:16px">Indian Oil Corporation Limited - Marketing Division, Begusarai Divisional Office</b><br>'+esc(title)+' - '+esc(d.site['RO Name'])+' (as on '+dshow(ST.boot.today)+')</div>'; }
 function misBar(rows,col){ var mx=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([1])); return rows.map(function(r){ return '<div style="margin:6px 0"><div style="font-size:12px">'+esc(r[0])+' - <b>'+r[1]+' d</b></div><div style="background:#e8ecf3;border-radius:6px;height:14px"><div style="width:'+Math.round(r[1]/mx*100)+'%;background:'+(D_COL[r[0]]||col||'var(--red)')+';height:14px;border-radius:6px;min-width:4px"></div></div></div>'; }).join(''); }
@@ -417,7 +417,32 @@ function misCause(d){
   h+='<div class="card"><h3 style="margin-top:0">Activities that are late against the original (contract) plan, with reasons and effect on other works</h3>'+(rows.length?misTable(rows.map(function(r){ return r[2]; }),['No.','Activity','Original plan (contract)','Actual / expected','Position today','Days late vs original finish','Pushes completion by','Responsibility','Reason / analysis','Effect on other works']):'<p class="ok">No activity is behind the original plan.</p>')+'<p class="muted">Delay on the IOCL / LOI Holder side or external causes may justify a time extension; delay on the contractor side attracts the price discount as per contract. TPI should record the reason for every late activity.</p></div>';
   return h;
 }
-function misBody(d){ var k=ST.misRep||'prog'; return ({prog:misProgress,exec:misExec,delay:misDelay,cause:misCause,look:misLook,pend:misPending,upd:misUpd,reg:misReg,fin:misFin}[k]||misProgress)(d); }
+function misMtest(d){ return misMtestHtml(d.site['Site ID'],d); }
+function misAgency(d){ return misAgencyHtml(''); }
+function misMtestHtml(siteId,d){
+  setTimeout(function(){ api('apiMisTest',ST.token,siteId||'').then(function(r){
+    var el=document.getElementById('mism'); if(!el) return;
+    var S=r.samples||[], cnt={}; S.forEach(function(x){ var k=x.status||'Not set'; cnt[k]=(cnt[k]||0)+1; });
+    var h='<div class="card"><h3 style="margin-top:0">Material test report - '+(d?esc(d.site['RO Name']):'all sites')+'</h3><p><b>'+S.length+'</b> sample(s) registered. '+Object.keys(cnt).map(function(k){ return esc(k)+': <b>'+cnt[k]+'</b>'; }).join(' | ')+'</p></div>';
+    var rows=S.map(function(x){ var lk=/^https?:/i.test(x.link)?'<a href="'+esc(x.link)+'" target="_blank" rel="noopener">Open</a>':'-'; return [esc(x.site),esc(x.id),esc(x.test),esc(x.activity),esc(x.mark||x.loc),esc(x.date),esc(x.lab||'-'),esc(x.ref||'-'),esc(x.due||'-'),esc(x.status||'-'),esc(x.result||'-'),lk]; });
+    h+=S.length?misTable(rows,['Site','Sample','Test','Activity','Mark / location','Sampled on','Testing agency','Letter ref','Report due','Report status','Result','Report']):'<p class="muted">No test samples registered yet.</p>';
+    el.innerHTML=h;
+  }).catch(function(e){ var el=document.getElementById('mism'); if(el) el.innerHTML='<div class="card">Could not load the report: '+esc(e.message||String(e))+'</div>'; }); },0);
+  return '<div id="mism"><div class="card">Loading material test report...</div></div>';
+}
+function misAgencyHtml(x){
+  setTimeout(function(){ api('apiMisTest',ST.token,'').then(function(r){
+    var el=document.getElementById('misag'); if(!el) return;
+    var L=(r.labs||[]).slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+    var ok=L.filter(function(x){ return x.status==='Approved'; }), pe=L.filter(function(x){ return x.status==='Pending'; });
+    var rows=ok.map(function(x,i){ return [String(i+1),esc(x.name),esc(x.type||'-'),esc(x.cert||'-'),esc(x.valid||'-'),esc(x.city||'-'),esc(x.scope||'-'),esc(x.email||'-')]; });
+    var h='<div class="card"><h3 style="margin-top:0">Approved testing agencies</h3><p><b>'+ok.length+'</b> approved'+(pe.length?' | <b>'+pe.length+'</b> awaiting approval':'')+' (as on '+esc(dshow(ST.boot.today))+')</p></div>';
+    h+=ok.length?misTable(rows,['#','Agency','Type','NABL cert no','Valid till','City','Scope / materials','E-mail']):'<p class="muted">No approved agencies yet.</p>';
+    el.innerHTML=h;
+  }).catch(function(e){ var el=document.getElementById('misag'); if(el) el.innerHTML='<div class="card">Could not load the list: '+esc(e.message||String(e))+'</div>'; }); },0);
+  return '<div id="misag"><div class="card">Loading approved agencies...</div></div>';
+}
+function misBody(d){ var k=ST.misRep||'prog'; return ({prog:misProgress,exec:misExec,delay:misDelay,cause:misCause,look:misLook,pend:misPending,upd:misUpd,reg:misReg,fin:misFin,mtest:misMtest,agency:misAgency}[k]||misProgress)(d); }
 /* ===== photographs in reports ===== */
 function misPhotos(d,title,max,filter,list){
   var desc={}; d.jobs.forEach(function(j){ desc[j.code]=j.description; });
@@ -441,7 +466,7 @@ function tMis(d){
   return misChips(ST.misRep||'prog',L,'setMis')+'<div class="toolbar noprint"><button class="btn" onclick="misXls()">Download Excel</button><button class="btn sec" onclick="window.print()">Print / Save as PDF</button></div><div class="mis" id="misdoc">'+misBody(d)+'</div>';
 }
 /* all-sites report types */
-var MISALL_REPS=[['contract','Contract-wise progress'],['delay','Delay analysis (all sites)'],['upd','Update compliance (all sites)']];
+var MISALL_REPS=[['contract','Contract-wise progress'],['delay','Delay analysis (all sites)'],['upd','Update compliance (all sites)'],['mtest','Material tests (all sites)'],['agency','Approved agencies']];
 function setMisAll(k){ ST.misAllRep=k; misAll(); }
 function misAll(){
   var b=ST.boot, k=ST.misAllRep||'contract', S=b.sites.filter(function(x){ return x.status==='Active'; }), body='';
@@ -455,7 +480,7 @@ function misAll(){
     var l=staleAll();
     body=wrap('<div class="card"><h3 style="margin-top:0">Portal updates overdue</h3>'+misTable(S.map(function(x){ return [esc(x.roName),esc(x.contractor||'-'),(x.stale||[]).length?'<b style="color:var(--red)">'+x.stale.length+'</b>':'0',esc((x.stale||[]).map(function(r){ return r.code; }).join(', ')||'-')]; }),['Site','Contractor','Activities not updated','Which'])+'</div>'+(l.length?'<div class="card"><h3 style="margin-top:0">Details</h3>'+staleTable(l,true)+'</div>':''));
   }
-  shell('MIS report - all sites','Management reports',misChips(k,MISALL_REPS,'setMisAll')+body,'home()');
+  if(k==='mtest') body=wrap(misMtestHtml('')); else if(k==='agency') body=wrap(misAgencyHtml('')); shell('MIS report - all sites','Management reports',misChips(k,MISALL_REPS,'setMisAll')+body,'home()');
 }
 
 /* ============ home: all sites ============ */

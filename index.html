@@ -634,13 +634,13 @@ function origLine(j){ if(!j.origFinish) return ''; var fc=dnum(j.actualFinish)||
 function benchCard(d){ var sm=d.sm||{}, bd=+sm.beyondEnd>0; return '<div class="card"><b>Contract benchmark</b><div class="muted">Contractual completion date: <b>'+dshow(sm.newEnd)+'</b> ('+(d.site['Contract Days']||105)+' days). Expected finish at present pace: <b>'+dshow(sm.forecastFinish)+'</b> &middot; '+(bd?'<b style="color:var(--red)">'+sm.beyondEnd+' day(s) beyond the contractual date</b>':'within the contractual date')+'. Each activity below shows its original (contract) plan dates and the delay against them.</div></div>'; }
 function tWork(d){ return benchCard(d)+changesCard(d)+tWork0(d); }
 
-var TABS=[['summary','Summary'],['mis','MIS report'],['work','Work list'],['chart','Bar chart'],['hind','Hindrances'],['defects','Defects'],['tests','Material tests'],['bill','Final bill docs'],['photos','Photos'],['history','History'],['plan','Plan'],['admin','Site settings']];
+var TABS=[['summary','Summary'],['mis','MIS report'],['work','Work list'],['chart','Bar chart'],['hind','Hindrances'],['defects','Defects'],['tests','Material tests'],['bill','Final bill docs'],['contacts','Key contacts'],['photos','Photos'],['history','History'],['plan','Plan'],['admin','Site settings']];
 function renderSite(){
   var d=ST.site, s=d.site;
   var banner=s['Status']==='Pending Approval'?'<div class="card" style="border-left:5px solid var(--amber)"><b>This site is waiting for IOCL approval.</b> (added by '+esc(s['Created By']||'-')+')'+(can('officer')?'<div style="margin-top:8px"><button class="btn small" onclick="reviewSite(\''+esc(s['Site ID'])+'\',\'approve\')">Accept site</button> <button class="btn small sec" onclick="reviewSite(\''+esc(s['Site ID'])+'\',\'reject\')">Reject</button></div>':'<div class="muted">Updates can start after an IOCL officer accepts it.</div>')+'</div>':s['Status']==='Rejected'?'<div class="card" style="border-left:5px solid var(--red)"><b>This site was rejected.</b> See the History tab for the reason.</div>':'';
   banner+=planBanner(d);
   var tabs='<div class="tabs">'+TABS.filter(function(t){ return t[0]==='admin'?can('officer'):((role()==='CONTRACTOR'&&t[0]==='history')?false:true); }).map(function(t){ return '<button class="'+(ST.tab===t[0]?'on':'')+'" onclick="ST.tab=\''+t[0]+'\';renderSite()">'+t[1]+'</button>'; }).join('')+'</div>';
-  var body={summary:tSummary,mis:tMis,work:tWork,chart:tChart,hind:tHind,defects:tDefects,tests:tTests,bill:tBill,photos:tPhotos,history:tHistory,plan:tPlan,admin:tAdmin}[ST.tab]||tSummary;
+  var body={summary:tSummary,mis:tMis,work:tWork,chart:tChart,hind:tHind,defects:tDefects,tests:tTests,bill:tBill,contacts:tContacts,photos:tPhotos,history:tHistory,plan:tPlan,admin:tAdmin}[ST.tab]||tSummary;
   shell(s['RO Name'], s['Site ID']+' · '+(s['Contractor Name']||''), banner+tabs+body(d), 'home()');
 }
 
@@ -1417,6 +1417,44 @@ function tmPaintBill(){ var b=$('tmbill'); if(!b||!TM.bill) return; var rows=TM.
 function tmBillSet(no){ TM.bno=no; modal('<div class="tm"><h3 style="margin-top:0">Submit document</h3><label>Link to the document (Google Drive / PDF, starting with https://)</label><button class="btn sec" type="button" onclick="uploadInto(&quot;bill&quot;,&quot;tb_l&quot;)">Upload document file</button> <div class="muted" style="margin:6px 0">or paste a link below</div><input id="tb_l" placeholder="https://drive.google.com/..."><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmBillSave()">Save</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
 function tmBillSave(){ api('apiFinalBillSet',ST.token,ST.siteId,TM.bno,($('tb_l')||{}).value).then(function(r){ closeModal(); TM.bill=r; tmPaintBill(); toast('Document saved'); }).catch(function(e){ showErr('tm_err',e); }); }
 function tmBillRev(no,dec){ var note=dec==='RETURN'?prompt('Reason for returning this document'):''; if(dec==='RETURN'&&!note) return; api('apiFinalBillReview',ST.token,ST.siteId,no,dec,note||'').then(function(r){ TM.bill=r; tmPaintBill(); }).catch(function(e){ toast(e.message||e); }); }
+
+/* ===== Key contacts tab ===== */
+var CT={d:null};
+function tContacts(d){ setTimeout(ctLoad,0); return '<div class="tm" id="ctbox"><div class="card">Loading key contacts...</div></div>'; }
+function ctLoad(){ api('apiContacts',ST.token,ST.siteId).then(function(r){ CT.d=r; ctPaint(); }).catch(function(e){ var b=$('ctbox'); if(b) b.innerHTML='<div class="card">'+esc(e.message||e)+'</div>'; }); }
+function ctPaint(){
+  var d=CT.d, b=$('ctbox'); if(!b||!d) return; var f=d.firm||{}, ed=d.canEdit;
+  var h='<div class="card"><h3 style="margin-top:0">Contractor (as per PO)</h3><div><b>'+esc(f.name||'-')+'</b> &middot; PO '+esc(f.po||'-')+'</div><div style="margin-top:6px">E-mail: <b>'+esc(f.email||'not set')+'</b> &nbsp; Mobile: <b>'+esc(f.phone||'not set')+'</b></div>'+(ed?'<button class="btn small sec" style="margin-top:8px" onclick="ctFirm()">Update contractor e-mail / mobile</button>':'')+'</div>';
+  h+='<div class="card"><h3 style="margin-top:0">Key persons of the contractor</h3>';
+  if(!ed) h+='<div class="muted" style="margin-bottom:8px">View only. Editing rights can be given by the admin.</div>';
+  if(!d.contacts.length) h+='<div class="muted">No key person added yet.</div>';
+  else { h+='<div class="scroll"><table><tr><th>Role</th><th>Name</th><th>Mobile</th><th>E-mail</th><th>Qualification</th><th>Document</th>'+(ed?'<th></th>':'')+'</tr>';
+    d.contacts.forEach(function(c,i){ h+='<tr><td>'+esc(c.role)+'</td><td>'+esc(c.name)+'</td><td>'+(c.phone?'<a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>':'-')+'</td><td>'+esc(c.email||'-')+'</td><td>'+esc(c.qual||'-')+'</td><td>'+(c.doc?'<a href="'+esc(c.doc)+'" target="_blank">Open</a>':'-')+'</td>'+(ed?'<td style="white-space:nowrap"><button class="btn small sec" onclick="ctForm('+i+')">Edit</button> <button class="btn small sec" onclick="ctDel('+i+')">Remove</button></td>':'')+'</tr>'; });
+    h+='</table></div>'; }
+  if(ed) h+='<button class="btn" style="margin-top:10px" onclick="ctForm(-1)">+ Add key person</button>';
+  h+='</div>';
+  if(d.users){ h+='<div class="card"><h3 style="margin-top:0">Who can edit these contacts (admin only)</h3><div class="muted" style="margin-bottom:6px">Admin and officers can always edit. TPI and contractor users are view-only unless you tick them here.</div>';
+    if(!d.users.length) h+='<div class="muted">No TPI or contractor users.</div>';
+    else { h+='<div class="scroll"><table><tr><th>User</th><th>Role</th><th>Can edit</th></tr>'; d.users.forEach(function(x){ h+='<tr><td>'+esc(x.name||x.email)+'<br><span class="muted">'+esc(x.email)+'</span></td><td>'+esc(x.role)+'</td><td><input type="checkbox" style="width:auto" '+(x.edit?'checked ':'')+'onchange="ctGrant(\''+esc(x.email)+'\',this.checked)"></td></tr>'; }); h+='</table></div>'; }
+    h+='</div>'; }
+  b.innerHTML=h;
+}
+function ctForm(i){
+  var c=(i>=0&&CT.d.contacts[i])||{};
+  var opts=CT.d.roles.map(function(r){ return '<option'+(c.role===r?' selected':'')+'>'+esc(r)+'</option>'; }).join('');
+  modal('<div class="tm"><h3 style="margin-top:0">'+(c.id?'Edit':'Add')+' key person</h3><label>Role</label><select id="ct_role">'+opts+'</select><label>Name</label><input id="ct_name" value="'+esc(c.name||'')+'"><label>Mobile</label><input id="ct_phone" type="tel" value="'+esc(c.phone||'')+'"><label>E-mail</label><input id="ct_email" type="email" value="'+esc(c.email||'')+'"><label>Qualification</label><input id="ct_qual" value="'+esc(c.qual||'')+'" placeholder="e.g. B.Tech Civil"><label>Qualification document link (https://...)</label><input id="ct_doc" value="'+esc(c.doc||'')+'" placeholder="Upload the document first, then paste its link"><label>Remarks</label><input id="ct_rem" value="'+esc(c.remarks||'')+'"><div id="ct_err" style="color:#c00000;margin-top:8px"></div><div style="margin-top:10px"><button class="btn" onclick="ctSave(\''+esc(c.id||'')+'\')">Save</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div></div>');
+}
+function ctSave(id){
+  var g=function(k){ return ($(k)||{}).value||''; };
+  api('apiSaveContact',ST.token,ST.siteId,{id:id,role:g('ct_role'),name:g('ct_name'),phone:g('ct_phone'),email:g('ct_email'),qual:g('ct_qual'),doc:g('ct_doc'),remarks:g('ct_rem')}).then(function(r){ CT.d=r; closeModal(); ctPaint(); toast('Saved'); }).catch(function(e){ showErr('ct_err',e); });
+}
+function ctDel(i){ var c=CT.d.contacts[i]; if(!c||!confirm('Remove '+c.name+' from the key persons?')) return; api('apiRemoveContact',ST.token,ST.siteId,c.id).then(function(r){ CT.d=r; ctPaint(); toast('Removed'); }).catch(function(e){ toast(e.message||e); }); }
+function ctFirm(){
+  var f=CT.d.firm||{};
+  modal('<div class="tm"><h3 style="margin-top:0">Contractor e-mail and mobile</h3><div class="muted">Saved to the RO-PACE site record. The test letters are e-mailed to this address.</div><label>E-mail</label><input id="cf_email" type="email" value="'+esc(f.email||'')+'"><label>Mobile / WhatsApp</label><input id="cf_phone" type="tel" value="'+esc(f.phone||'')+'"><div id="ct_err" style="color:#c00000;margin-top:8px"></div><div style="margin-top:10px"><button class="btn" onclick="ctFirmSave()">Save</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div></div>');
+}
+function ctFirmSave(){ api('apiSaveFirm',ST.token,ST.siteId,($('cf_email')||{}).value,($('cf_phone')||{}).value).then(function(r){ CT.d=r; closeModal(); ctPaint(); toast('Saved'); }).catch(function(e){ showErr('ct_err',e); }); }
+function ctGrant(email,on){ api('apiSetContactEdit',ST.token,email,!!on).then(function(){ toast(on?'Edit rights granted':'Edit rights withdrawn'); ctLoad(); }).catch(function(e){ toast(e.message||e); ctLoad(); }); }
 </script>
 </body>
 </html>

@@ -139,6 +139,7 @@ input,select,textarea{border-radius:10px;border-color:#b9c4db;min-height:42px}in
 .toast{background:var(--navy);bottom:auto;top:14px;z-index:70;border-radius:12px;padding:12px 18px;box-shadow:0 8px 28px #0b163866}
 .loading{height:4px;z-index:60}
 /* home */
+#newver{position:fixed;left:12px;right:12px;bottom:12px;z-index:65;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:520px;margin:0 auto;box-shadow:0 8px 28px #0b163880}
 .hero{background:var(--navy);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-60px;top:-60px;bottom:-60px;width:46%;background:linear-gradient(118deg,transparent 0 22%,#1f4fa3 22.3% 56%,#0f9d94 56.3%)}
 .hero>*{position:relative}.hero h2{font-size:23px;margin:0 0 4px}.hero p{margin:0;color:#dbe6fb;max-width:56ch;line-height:1.5}
@@ -247,7 +248,7 @@ function logout(expired){
 function shell(title, sub, body, back){
   $('app').innerHTML='<header>'+(back?'<button onclick="'+back+'">&larr;</button>':'')+
    '<img class="logo" src="'+LOGO+'" alt="IndianOil" onerror="this.remove()"><div class="t">'+esc(title)+'<small>'+esc(sub||'')+'</small></div>'+
-   '<button onclick="logout()">Log out</button></header><main>'+body+'</main><footer class="site">Indian Oil Corporation Limited &middot; Marketing Division &middot; Begusarai Divisional Office &middot; RO-PACE</footer>';
+   '<button onclick="logout()">Log out</button></header><main>'+body+'</main><footer class="site">Indian Oil Corporation Limited &middot; Marketing Division &middot; Begusarai Divisional Office &middot; RO-PACE<br>Version '+APP_VER+' &middot; <a href="#" onclick="checkVer(1);return false">Check for update</a></footer>';
 }
 
 /* ===== MIS report ===== */
@@ -635,7 +636,7 @@ function renderHome(){
   h+='<div style="display:flex;gap:12px;align-items:center;margin:4px 0 12px"><h2 style="margin:0;flex:1">Sites</h2><select aria-label="Show sites" style="width:auto" onchange="ST.homeFilter=this.value;renderHome()">'+['Active','Pending Approval','Rejected','Completed','On hold','All'].map(function(o){ return '<option'+(o===filt?' selected':'')+'>'+o+'</option>'; }).join('')+'</select></div>';
   h+=shown.length?'<div class="sgrid">'+shown.map(siteCard).join('')+'</div>':'<div class="card muted">No sites to show.'+(can('addsite')?' Press "+ New site" to add one.':'')+'</div>';
   h+=staleHome()+homeDash(b.sites);
-  shell('RO-PACE','Hello '+(ST.user.name||ST.user.email)+' ('+ST.user.role+')',approvalBanner()+h);
+  shell('RO-PACE','Hello '+(ST.user.name||ST.user.email)+' ('+ST.user.role+')',teamBanner()+approvalBanner()+h);
 }
 function kpi(v,l,c){ return '<div class="kpi"'+(c?' style="--k:'+c+'"':'')+'><div class="v">'+v+'</div><div class="l">'+l+'</div></div>'; }
 
@@ -1296,7 +1297,7 @@ function setStatus(x){ api('apiSetStatus',ST.token,ST.siteId,x).then(function(){
 /* ============ users (admin) ============ */
 function usersView(){
   api('apiUsers',ST.token).then(function(us){
-    var h='<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">Users</h3><div style="text-align:right"><button class="btn" onclick="editUser(null)">+ Add user</button></div></div>'+
+    var h='<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">Users</h3><div style="text-align:right"><button class="btn send" onclick="teamMail()">'+ico('mail')+'Send link and PIN to the team</button> <button class="btn" onclick="editUser(null)">+ Add user</button></div></div>'+
       '<div class="muted" style="margin-top:6px">ADMIN = everything incl. approvals · OFFICER = Site Engineer / Engineer-in-Charge / SREH / SRH - sees sites, edits details, sends reminders · TPI = updates progress, dates, delay reasons, photos, hindrances · CONTRACTOR = can only see own site.<br>Sites: "ALL" or Site IDs like S001, S004. A user named as TPI / Engineer-in-Charge / Officer e-mail in a site sees that site anyway.</div>'+
       '<div class="scroll" style="margin-top:8px"><table><tr><th>Name</th><th>E-mail</th><th>Role</th><th>Designation</th><th>Sites</th><th>Active</th><th></th></tr>'+
       us.map(function(u,i){ return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td><td>'+esc(u.role)+'</td><td>'+esc(u.designation)+'</td><td>'+esc(u.sites)+'</td><td>'+esc(u.active)+'</td><td><button class="btn small sec" onclick=\'editUser('+JSON.stringify(u).replace(/'/g,"&#39;")+')\'>Edit</button> <button class="btn small sec" onclick="resetPin(\''+esc(u.email)+'\')">New PIN</button></td></tr>'; }).join('')+'</table></div></div>';
@@ -1396,8 +1397,33 @@ function misAllChart(S){
    '<div class="legend" style="margin-top:10px"><span><i style="background:#c9d8f0"></i>Contract period</span><span><i style="background:#1f8a3b"></i>Work done (colour shows the site status)</span><span><i style="border:1.5px dashed #c81e1e"></i>Expected overrun</span><span><i style="background:#d49a00"></i>Today</span></div></div>';
 }
 
+/* ============ v37: update check and mail to the team ============ */
+var APP_VER='37';
+function reloadNew(){ var go=function(){ location.reload(); }; if(hasGs()){ try{ window.top.location.href=API_URL; }catch(e){} return; }
+  Promise.all([location.pathname,location.pathname.replace(/[^\/]*$/,''),location.pathname.replace(/[^\/]*$/,'index.html')].map(function(u){ return fetch(u,{cache:'reload'}).catch(function(){}); })).then(go,go); }
+function verTried(v){ try{ var k='ropace_try', x=sessionStorage.getItem(k); if(x===v) return true; sessionStorage.setItem(k,v); return false; }catch(e){ return true; } }
+var VT=0;
+function checkVer(byHand){
+  if(!byHand&&Date.now()-VT<60000) return; VT=Date.now();
+  var run=hasGs()?new Promise(function(a,b){ google.script.run.withSuccessHandler(a).withFailureHandler(b).apiVersion(); }):fetch(API_URL,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'apiVersion',args:[]})}).then(function(r){ return r.json(); }).then(function(x){ return x.r; });
+  run.then(function(v){ if(!v) return; if(+v<=+APP_VER){ if(byHand) toast('You have the latest version ('+APP_VER+').'); return; }
+    if(byHand||(!$('modal')&&!verTried(String(v)))){ toast('New version found. Updating the app...'); return reloadNew(); }
+    if(!$('newver')){ var d=document.createElement('div'); d.id='newver'; d.setAttribute('role','status'); d.innerHTML='<span>A new version of RO-PACE is available.</span><button class="btn small" onclick="reloadNew()">Update now</button>'; document.body.appendChild(d); }
+  }).catch(function(){ if(byHand) toast('Could not check. Please check the internet connection.'); });
+}
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkVer(); });
+function teamBanner(){ var b=ST.boot; if(!can('admin')||!b.ver||b.verSent===b.ver) return ''; return '<div class="sendbar"><b>Version '+esc(b.ver)+' is live. Inform the team with the link and PIN?</b><button class="btn send" onclick="teamMail()">'+ico('mail')+'Inform the team</button><button class="btn sec" onclick="skipTeam()">Not needed</button></div>'; }
+function skipTeam(){ api('apiSkipUpdate',ST.token).then(function(){ ST.boot.verSent=ST.boot.ver; renderHome(); }).catch(function(e){ toast(e.message); }); }
+function teamMail(){
+  api('apiTeamList',ST.token).then(function(r){ var R={ADMIN:'Admin',OFFICER:'Officer',TPI:'TPI',CONTRACTOR:'Contractor'};
+    modal('<h2>Inform the team</h2><p>Each person gets a separate mail with the link, login ID and PIN, and what is new. Earlier PINs stop working; the PIN in this mail stays the same in later mails.</p><div class="mailpre" style="max-height:42vh">'+r.team.map(function(t){ return '<label style="display:flex;gap:10px;align-items:center;margin:0;padding:9px 2px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14px"><input type="checkbox" class="tm_c" style="width:20px;height:20px;flex:none" value="'+esc(t.email)+'"'+(t.on?' checked':'')+'><span><b>'+esc(t.name)+'</b> <span class="muted">'+(R[t.role]||esc(t.role))+(t.isNew?', new login':'')+'<br>'+esc(t.email)+'</span></span></label>'; }).join('')+'</div><label for="tm_n">Your message (optional)</label><textarea id="tm_n"></textarea><div class="muted">Mails left today: '+r.quota+'</div><div id="tm_x" class="err" role="alert"></div><div class="row" style="margin-top:12px"><button class="btn send" id="tm_g">'+ico('mail')+'Send now</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
+    $('tm_g').onclick=function(){ var l=[].filter.call(document.querySelectorAll('.tm_c'),function(c){ return c.checked; }).map(function(c){ return c.value; }); if(!l.length) return showErr('tm_x','Please select at least one person.'); var g=$('tm_g'); g.disabled=true; g.textContent='Sending '+l.length+' mails...';
+      api('apiSendUpdate',ST.token,l,v('tm_n')).then(function(x){ ST.boot.verSent=ST.boot.ver; if(!ST.siteId) renderHome(); modal('<h2>Result</h2>'+misTable(x.map(function(q){ return [esc(q.name)+'<br><span class="muted">'+esc(q.email)+'</span>','<b style="color:var(--'+(q.ok?'green)">Sent':'red)">Not sent: '+esc(q.msg))+'</b>']; }),['Person','Mail'])+'<div style="margin-top:12px"><button class="btn sec" onclick="closeModal()">Close</button></div>'); }).catch(function(e){ g.disabled=false; g.textContent='Send now'; showErr('tm_x',e); }); };
+  }).catch(function(e){ toast(e.message); });
+}
+
 /* ============ start ============ */
-startApp();
+startApp(); setTimeout(checkVer,800);
 </script>
 <style id="ropwa-css">
 #instsheet{position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.28);padding:16px;font-family:Arial,Helvetica,sans-serif;color:#1d2433;display:none;max-width:460px;margin:0 auto}

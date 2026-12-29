@@ -138,6 +138,28 @@ input,select,textarea{border-radius:10px;border-color:#b9c4db;min-height:42px}in
 .modal{background:#0b1638a6}.modal .box h2:first-child{color:var(--navy)}
 .toast{background:var(--navy);bottom:auto;top:14px;z-index:70;border-radius:12px;padding:12px 18px;box-shadow:0 8px 28px #0b163866}
 .loading{height:4px;z-index:60}
+/* photos */
+.pcat{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}
+.pcat button{--c:#14275a;display:flex;align-items:center;gap:10px;text-align:left;background:#eef2f9;background:color-mix(in srgb,var(--c) 12%,#fff);border:1.5px solid var(--c);color:var(--c);border-radius:13px;padding:11px 12px;min-height:58px;font-weight:600;font-size:13.5px;line-height:1.25;font-family:inherit;cursor:pointer}
+.pcat button:hover{background:var(--c);color:#fff}
+.pcat svg,.psrc svg,.pi svg,.pmini svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px;margin:10px 0 6px}
+.pt{padding:0;border:1px solid var(--line);background:#fff;border-radius:13px;overflow:hidden;text-align:left;cursor:pointer;display:flex;flex-direction:column;font-family:inherit;color:var(--ink)}
+.pt:hover{box-shadow:0 6px 18px #14275a2b}
+.pi{height:118px;background:#e6ebf4;display:flex;align-items:center;justify-content:center;color:#8a96b0;position:relative}.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl{background:var(--c);color:#fff;font-size:11.5px;font-weight:700;padding:4px 9px}
+.pc{padding:7px 9px 9px;font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}.pc small{display:block;color:var(--mute);margin-top:2px}
+.pchips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.pchip{--c:#14275a;background:#fff;color:var(--c);border:1.5px solid var(--c);border-radius:20px;padding:6px 12px;font-weight:600;font-size:12.5px;line-height:1.2;font-family:inherit;min-height:34px;cursor:pointer}.pchip.on{background:var(--c);color:#fff}
+.pneed{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.pneed>div{flex:1;min-width:0}
+.jc{background:var(--a);color:#fff;border-radius:8px;padding:5px 8px;font-weight:700;font-size:13px;min-width:42px;text-align:center}
+.psrc{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 6px}
+.psrc button{background:#fdeaf2;color:#a81f59;border:1.5px solid #d63a78;border-radius:13px;padding:13px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:13.5px;line-height:1.2;font-family:inherit;cursor:pointer;min-height:92px;text-align:center}.psrc small{display:block;font-weight:400;font-size:11.5px;margin-top:3px;color:#5b3347}
+.pprev{display:flex;gap:8px;flex-wrap:wrap}.pprev div{position:relative}.pprev img{width:78px;height:78px;object-fit:cover;border-radius:10px;display:block}
+.pprev button{position:absolute;top:-7px;right:-7px;width:28px;height:28px;min-height:0!important;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font-size:16px;line-height:1;padding:0;cursor:pointer}
+.pbig{background:#0f1a36;border-radius:12px;margin:10px 0;min-height:180px;display:flex;align-items:center;justify-content:center;color:#dbe6fb;overflow:hidden}.pbig img{max-width:100%;max-height:58vh;display:block}
+.pmini{width:58px;height:58px;border-radius:10px;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.pmini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr 1fr}.pcat{grid-template-columns:1fr 1fr}}
 /* home */
 #newver{position:fixed;left:12px;right:12px;bottom:12px;z-index:65;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:520px;margin:0 auto;box-shadow:0 8px 28px #0b163880}
 .hero{background:var(--navy);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
@@ -518,8 +540,8 @@ function misPhotos(d,title,max,filter,list){
   if(!ph.length) return h+'<p class="muted">No photographs uploaded yet.</p></div>';
   h+='<div class="phgrid">'+ph.map(function(p,i){
     var img=p.id?'<img src="https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w600" alt="" onerror="this.style.display=\'none\'">':'';
-    var head=(p.head||('Photo '+(i+1)+': '+(p.code||'')+(desc[p.code]?' - '+desc[p.code]:'')));
-    return '<div class="phbox"><div class="phhead">'+esc(head)+'</div>'+img+'<div class="phcap">'+(p.caption?esc(p.caption)+'<br>':'')+'<span class="muted">'+esc(p.time||'')+(p.user?' &middot; '+esc(p.user):'')+(p.link?' &middot; <a href="'+esc(p.link)+'" target="_blank">open</a>':'')+'</span></div></div>';
+    var head=(p.head||((PC[p.cat]?PC[p.cat][0]:'Photo')+' '+(i+1)+': '+(p.code||'')+(desc[p.code]?' - '+desc[p.code]:'')));
+    return '<div class="phbox"><div class="phhead">'+esc(head)+'</div>'+img+'<div class="phcap">'+(p.caption?esc(p.caption)+'<br>':'')+'<span class="muted">'+(p.on?dshow(p.on):esc(p.time||''))+(p.user?' &middot; '+esc(p.user):'')+(p.link?' &middot; <a href="'+esc(p.link)+'" target="_blank">open</a>':'')+'</span></div></div>';
   }).join('')+'</div></div>';
   return h;
 }
@@ -906,7 +928,7 @@ function editJob(i){
      '<div id="je" class="err"></div><div class="row" style="margin-top:12px">'+
      (ro?'':'<button class="btn" onclick="saveJob('+i+')">Save</button>')+
      (can('update')&&!ext?'<button class="btn sec" onclick="addDefect(\''+esc(j.code)+'\')">Record defect</button>':'')+
-     (ro||ext?'':'<button class="btn sec" onclick="photoUpload('+i+')">Add photo</button><button class="btn sec" onclick="photoLink('+i+')">Paste photo link</button>')+
+     (ro||ext?'':'<button class="btn sec" onclick="photoUpload('+i+')">Add photo</button>')+
      (ext?'':sendBtn('job','Send to contractor','',j.code))+'<button class="btn sec" onclick="closeModal()">Close</button></div>';
   modal(h);
 }
@@ -921,13 +943,7 @@ function photoUploadOld(i){
   api('apiPhotoTicket',ST.token,ST.siteId,j.code).then(function(url){ window.open(url,'_blank'); toast('Photo page opened in a new tab. Refresh here after saving.'); })
    .catch(function(e){ showErr('je',e); });
 }
-function photoLink(i){
-  var j=ST.site.jobs[i];
-  modal('<h2>Paste photo link - '+esc(j.code)+'</h2><p class="muted">Upload the photo to your own Google Drive / Google Photos, set "Anyone with the link can view", and paste the link here.</p>'+
-    '<label>Photo link</label><button class="btn sec" type="button" onclick="uploadInto(&quot;photos&quot;,&quot;pl&quot;)">Take / choose photo and upload</button> <input id="pl" placeholder="https://..."><label>Short note</label><input id="pc" maxlength="150">'+
-    '<div id="pe" class="err"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="savePhotoLink(\''+esc(j.code)+'\')">Save</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
-}
-function savePhotoLink(code){ api('apiAddPhotoLink',ST.token,ST.siteId,code,v('pl'),v('pc')).then(function(d){ closeModal(); refreshSite(d); toast('Photo link saved'); }).catch(function(e){ showErr('pe',e); }); }
+function photoLink(i){ phForm({code:ST.site.jobs[i].code}); }
 
 /* ---- defects (defective work) ---- */
 function canRect(){ var r=role(); return r==='ADMIN'||r==='OFFICER'||r==='TPI'; }
@@ -956,7 +972,7 @@ function tDefects(d){
      '<div class="muted">Recorded by '+esc(x.raisedBy)+' on '+esc(x.raisedAt)+' · Rectify by <b>'+dshow(x.due)+'</b>'+(x.reworkDays?' · Time lost about '+x.reworkDays+' days':'')+' · Reminders sent: '+x.reminders+(x.photo?' · <a href="'+esc(x.photo)+'" target="_blank">Photo</a>':'')+'</div>'+
      (x.rectifiedOn?'<div class="muted">Rectified on '+dshow(x.rectifiedOn)+' by '+esc(x.rectifiedBy)+': '+esc(x.rectRemark)+'</div>':'')+
      (x.verifiedBy?'<div class="muted">Checked by '+esc(x.verifiedBy)+' on '+esc(x.verifiedAt)+(x.verifyRemark?' - '+esc(x.verifyRemark):'')+'</div>':'')+
-     (btn?'<div style="margin-top:8px">'+btn+'</div>':'')+'</div>';
+     phStrip(x.id,x.status==='Open'?'DEF':'RECT')+(btn||can('update')?'<div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap">'+btn+(x.status==='Open'?sendBtn('defect1','Send to contractor','small',x.id):'')+'</div>':'')+'</div>';
   });
   return h;
 }
@@ -972,8 +988,9 @@ function addDefect(code){
    '<div id="de" class="err"></div><div class="row" style="margin-top:12px"><button class="btn" onclick="saveDefect()">Save and inform contractor</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
 }
 function saveDefect(){
+  var v0=v('dp');
   api('apiAddDefect',ST.token,ST.siteId,{code:v('dc'),category:v('dk'),severity:v('ds'),due:v('dd'),defect:v('dt'),details:v('dl'),reworkDays:v('dr'),photo:v('dp')})
-   .then(function(d){ closeModal(); ST.tab='defects'; refreshSite(d); toast('Defect recorded. Contractor will be reminded until rectified.'); }).catch(function(e){ showErr('de',e); });
+   .then(function(d){ closeModal(); ST.tab='defects'; refreshSite(d); toast('Defect recorded and mailed to the contractor'+(v0?' with the photo link':'')+'.'); }).catch(function(e){ showErr('de',e); });
 }
 function rectDefect(id){
   modal('<h2>Mark defect as rectified</h2><p class="muted">Write what was done. The TPI / officer will check at site and close it. Reminders continue until it is verified.</p>'+
@@ -1090,7 +1107,7 @@ function tHind(d){
     h+='<div class="card"><div class="row"><div><b>'+dshow(x.from)+' to '+dshow(x.to)+'</b> ('+x.days+' days) · '+esc(x.cause)+'</div><div style="text-align:right"><span class="chip '+col+'">'+esc(x.status)+'</span></div></div>'+
        '<div style="margin-top:6px">'+esc(x.details)+'</div><div class="muted">Work affected: '+esc(x.codes||'-')+' · Entered by '+esc(x.enteredBy)+' on '+esc(x.enteredAt)+'</div>'+
        (x.approvals?'<div class="muted">Reviewed: '+esc(x.approvals)+(x.approvedDays?' · Approved '+dshow(x.approvedFrom)+' to '+dshow(x.approvedTo)+' ('+x.approvedDays+' days)':'')+(x.reviewRemark?' · '+esc(x.reviewRemark):'')+'</div>':'')+
-       (can('approve')&&x.status==='Pending'?'<div style="margin-top:8px"><button class="btn small" onclick="reviewHind(\''+esc(x.id)+'\')">Review</button></div>':'')+'</div>';
+       phStrip(x.id,'HIND')+(can('approve')&&x.status==='Pending'?'<div style="margin-top:8px"><button class="btn small" onclick="reviewHind(\''+esc(x.id)+'\')">Review</button></div>':'')+'</div>';
   });
   return h;
 }
@@ -1113,12 +1130,6 @@ function reviewHind(id){
 function doReview(id,act){ api('apiReviewHindrance',ST.token,id,act,v('rf'),v('rt'),v('rr')).then(function(d){ closeModal(); refreshSite(d); toast('Done'); }).catch(function(e){ showErr('re',e); }); }
 
 /* ---- photos & history ---- */
-function tPhotos(d){
-  if(!d.photos.length) return '<div class="card muted">No photos yet. Open any work in "Work list" and use "Add photo". Photos are optional.</div>';
-  return '<div class="photos">'+d.photos.map(function(p){
-    var img=p.id?'<img loading="lazy" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w400" onerror="this.style.display=\'none\'">':'';
-    return '<a class="p" href="'+esc(p.link||('https://drive.google.com/file/d/'+p.id+'/view'))+'" target="_blank" style="text-decoration:none;color:inherit">'+img+'<div><b>'+esc(p.code)+'</b> '+esc(p.caption||'')+'<br><span class="muted">'+esc(p.time)+'<br>'+esc(p.user)+'</span></div></a>'; }).join('')+'</div>';
-}
 function tHistory(d){
   var h='<div class="card"><h3 style="margin-top:0">Recent updates</h3>'+(d.log.length?'<div class="scroll"><table><tr><th>Time</th><th>No.</th><th>By</th><th>What changed</th></tr>'+d.log.map(function(l){ return '<tr><td>'+esc(l.time)+'</td><td>'+esc(l.code)+'</td><td>'+esc(l.user)+'</td><td>'+esc(l.what)+'</td></tr>'; }).join('')+'</table></div>':'<div class="muted">None</div>')+'</div>';
   h+='<div class="card"><h3 style="margin-top:0">Reminders sent</h3>'+(d.alerts.length?'<div class="scroll"><table><tr><th>Time</th><th>Level</th><th>To</th><th>Subject</th></tr>'+d.alerts.map(function(a){ return '<tr><td>'+esc(a.time)+'</td><td>'+esc(a.level)+'</td><td>'+esc(a.to)+'</td><td>'+esc(a.subject)+'</td></tr>'; }).join('')+'</table></div>':'<div class="muted">None</div>')+'</div>';
@@ -1338,7 +1349,7 @@ function chartPng(){ var old=document.createElement('div'); old.innerHTML=ganttS
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s)); }
 
 /* ---------- send to contractor ---------- */
-function sendBtn(kind,label,cls,code){ return can('officer')?'<button class="btn send '+(cls||'')+'" onclick="event.stopPropagation();mailOpen(\''+kind+'\''+(code?',\''+esc(code)+'\'':'')+')">'+ico('mail')+esc(label)+'</button>':''; }
+function sendBtn(kind,label,cls,code){ return can(kind==='defect1'?'update':'officer')?'<button class="btn send '+(cls||'')+'" onclick="event.stopPropagation();mailOpen(\''+kind+'\''+(code?',\''+esc(code)+'\'':'')+')">'+ico('mail')+esc(label)+'</button>':''; }
 function dlBtn(kind,label,cls){ return '<button class="btn dl '+(cls||'')+'" onclick="getPdf(\''+kind+'\')">'+ico('down')+esc(label)+'</button>'; }
 function sendBar(text,btns){ return btns?'<div class="sendbar noprint"><b>'+text+'</b>'+btns+'</div>':''; }
 var ML={};
@@ -1376,6 +1387,7 @@ function tabBar(t,d){
    hind:['Hindrance position',d.hind.length?S('hind','Send to contractor'):''],
    defects:['Defects to be rectified',(d.defects||[]).some(function(x){ return x.status==='Open'; })?S('defects','Send defect notice now'):''],
    tests:['Test reports not yet uploaded',S('tests','Send pending list')],bill:['Final bill documents not yet submitted',S('bill','Send pending list')],
+   photos:['Site photographs',(d.photos||[]).length?S('photos','Send to contractor'):''],
    contacts:['Contractor login',S('login','Send login ID and PIN')+S('note','Write a message')],
    plan:['Bar chart of the running plan',S('chart','Send bar chart to contractor')],admin:['Completion date and extension',S('ext','Send to contractor')]}[t];
   var h=T&&o?sendBar(T[0],T[1]):''; if(t==='plan') h+='<div class="toolbar noprint">'+dlBtn('chart','Download bar chart PDF')+'</div>'; return h;
@@ -1398,7 +1410,7 @@ function misAllChart(S){
 }
 
 /* ============ v37: update check and mail to the team ============ */
-var APP_VER='37';
+var APP_VER='38';
 function reloadNew(){ var go=function(){ location.reload(); }; if(hasGs()){ try{ window.top.location.href=API_URL; }catch(e){} return; }
   Promise.all([location.pathname,location.pathname.replace(/[^\/]*$/,''),location.pathname.replace(/[^\/]*$/,'index.html')].map(function(u){ return fetch(u,{cache:'reload'}).catch(function(){}); })).then(go,go); }
 function verTried(v){ try{ var k='ropace_try', x=sessionStorage.getItem(k); if(x===v) return true; sessionStorage.setItem(k,v); return false; }catch(e){ return true; } }
@@ -1421,6 +1433,102 @@ function teamMail(){
       api('apiSendUpdate',ST.token,l,v('tm_n')).then(function(x){ ST.boot.verSent=ST.boot.ver; if(!ST.siteId) renderHome(); modal('<h2>Result</h2>'+misTable(x.map(function(q){ return [esc(q.name)+'<br><span class="muted">'+esc(q.email)+'</span>','<b style="color:var(--'+(q.ok?'green)">Sent':'red)">Not sent: '+esc(q.msg))+'</b>']; }),['Person','Mail'])+'<div style="margin-top:12px"><button class="btn sec" onclick="closeModal()">Close</button></div>'); }).catch(function(e){ g.disabled=false; g.textContent='Send now'; showErr('tm_x',e); }); };
   }).catch(function(e){ toast(e.message); });
 }
+
+/* ============ v38: photographs ============ */
+var PC={PROG:['Progress','#1f7ae0','M5 20V10M12 20V4M19 20v-7'],HOLD:['TPI check / hidden work','#7a4fd6','M9 12l2 2 4-5M12 3l8 4v5c0 5-3.500 8-8 9-4.500-1-8-4-8-9V7z'],BEFORE:['Before work','#5a6b85','M4 20h16M6 20V9l6-5 6 5v11'],MAT:['Material received','#a87900','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'],TEST:['Sampling / testing','#0a7ca0','M9 3h6M10 3v6l-5 10a1.500 1.500 0 001.400 2h11.200A1.500 1.500 0 0019 19L14 9V3'],DEF:['Defect found','#c81e1e','M12 4l9 16H3zM12 10v4M12 17h.01'],RECT:['Defect rectified','#1f8a3b','M4 12l5 5L20 6'],HIND:['Hindrance','#c9571a','M5 5l14 14M12 3a9 9 0 100 18 9 9 0 000-18'],SAFE:['Safety / CCTV','#0b8078','M4 14a8 8 0 0116 0v2H4zM10 6v5M14 6v5M3 19h18'],DONE:['Completed work','#2a8a45','M12 3l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 17l-5.400 2.800 1.100-6.100L3.200 9.400l6.100-.8z']};
+var PV={mode:'act',cat:'',code:''}, PF=null;
+function pIco(c){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+PC[c][2]+'"/></svg>'; }
+function driveId(u){ var m=String(u||'').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); return m?(m[1]||m[2]):''; }
+/* all photos of the site: added ones, and links kept inside defects and hindrances */
+function allPhotos(d){
+  var o=(d.photos||[]).map(function(p){ var q=Object.assign({},p); q.cat=PC[q.cat]?q.cat:'PROG'; q.on=q.on||String(q.time||'').slice(0,10); return q; }), have={}; o.forEach(function(p){ have[p.link]=1; });
+  (d.defects||[]).forEach(function(x){ if(x.photo&&!have[x.photo]){ have[x.photo]=1; o.push({id:driveId(x.photo),link:x.photo,code:x.code||'',caption:x.defect,cat:x.status==='Open'?'DEF':'RECT',ref:x.id,on:String(x.raisedAt||'').slice(0,10),user:x.raisedBy,fixed:1}); } });
+  (d.hind||[]).forEach(function(x){ (String(x.details||'').match(/https:\/\/\S+/g)||[]).forEach(function(u){ if(!have[u]){ have[u]=1; o.push({id:driveId(u),link:u,code:'',caption:x.cause,cat:'HIND',ref:x.id,on:x.from,user:x.enteredBy,fixed:1}); } }); });
+  o.sort(function(a,b){ return a.on===b.on?0:(a.on<b.on?1:-1); }); return o;
+}
+var PL_=[];
+function phTile(p){ var i=PL_.push(p)-1, c=PC[p.cat]; return '<button class="pt" onclick="phView('+i+')" aria-label="Open photo: '+esc(c[0]+(p.caption?', '+p.caption:''))+'"><span class="pi">'+pIco(p.cat)+(p.id?'<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w400" onerror="this.remove()">':'')+'</span><span class="pl" style="--c:'+c[1]+'">'+esc(c[0])+'</span><span class="pc">'+(p.code?'<b>'+esc(p.code)+'</b> ':'')+esc(p.caption||'')+'<small>'+dshow(p.on)+'</small></span></button>'; }
+function phGrid(l){ return '<div class="pgrid">'+l.map(phTile).join('')+'</div>'; }
+function phAdd(code,cat,ref,label){ return can('update')?'<button class="btn small sec" onclick="event.stopPropagation();phForm({code:\''+esc(code||'')+'\',cat:\''+(cat||'PROG')+'\',ref:\''+esc(ref||'')+'\'})">'+ico('photos')+(label||'Add photo')+'</button>':''; }
+function phNeed(d,all){
+  var has={}; all.forEach(function(p){ if(p.code) (has[p.code]=has[p.code]||{})[p.cat]=1; });
+  return d.jobs.filter(function(j){ return !j.st.external&&+j.days>0&&(j.actualStart||j.actualFinish); }).map(function(j){ var h=has[j.code]||{}; if(j.tpiCheck&&!h.HOLD) return {j:j,cat:'HOLD',t:'TPI check photo missing (needed before the work is covered)'}; if(!Object.keys(h).length) return {j:j,cat:j.actualFinish?'DONE':'PROG',t:j.actualFinish?'Finished, but no photo':'Work is going on, but no photo'}; return null; }).filter(Boolean).sort(function(a,b){ return (a.j.actualFinish?1:0)-(b.j.actualFinish?1:0); });
+}
+function tPhotos(d){
+  PL_=[]; var all=allPhotos(d), up=can('update'), need=phNeed(d,all), wk=dnum(ST.boot.today)-7, cnt={}; all.forEach(function(p){ cnt[p.cat]=(cnt[p.cat]||0)+1; });
+  var h='';
+  if(up) h+='<div class="card"><h3 style="margin-top:0">Add photographs</h3><div class="muted" style="margin-bottom:10px">Choose what the photo shows. You can then use the camera, pick files, or paste a link.</div><div class="pcat">'+Object.keys(PC).map(function(k){ return '<button style="--c:'+PC[k][1]+'" onclick="phForm({cat:\''+k+'\'})">'+pIco(k)+'<span>'+PC[k][0]+'</span></button>'; }).join('')+'</div></div>';
+  h+='<div class="kpis" style="margin-bottom:12px">'+kpi(all.length,'Photos in all','#d63a78')+kpi(all.filter(function(p){ return dnum(p.on)>=wk; }).length,'Added for the last 7 days','#1f7ae0')+kpi(need.length,'Activities with photos missing',need.length?'#c9571a':'#1f8a3b')+kpi((cnt.DEF||0)+(cnt.HIND||0),'Defect and hindrance photos','#c81e1e')+'</div>';
+  if(need.length&&role()!=='CONTRACTOR') h+='<div class="card" style="border-left:5px solid #c9571a"><h3 style="margin-top:0">Photos still needed</h3>'+need.slice(0,ST.phAll?999:5).map(function(n){ return '<div class="pneed"><span class="jc" style="--a:'+(AREA_C[n.j.area]||'#14275a')+'">'+esc(n.j.code)+'</span><div><b>'+esc(n.j.description)+'</b><div class="muted">'+n.t+'</div></div>'+phAdd(n.j.code,n.cat)+'</div>'; }).join('')+(need.length>5&&!ST.phAll?'<button class="btn small sec" style="margin-top:10px" onclick="ST.phAll=1;renderSite()">Show all '+need.length+'</button>':'')+'</div>';
+  var chip=function(k,t,n,c){ return '<button class="pchip'+(PV.cat===k?' on':'')+'" style="--c:'+c+'" aria-pressed="'+(PV.cat===k)+'" onclick="PV.cat=\''+k+'\';renderSite()">'+t+' <b>'+n+'</b></button>'; };
+  h+='<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><h3 style="margin:0;flex:1 1 130px">Photo record</h3><select aria-label="Arrange photos" style="width:auto" onchange="PV.mode=this.value;renderSite()">'+[['act','Activity-wise'],['date','Date-wise'],['cat','Type-wise']].map(function(m){ return '<option value="'+m[0]+'"'+(PV.mode===m[0]?' selected':'')+'>'+m[1]+'</option>'; }).join('')+'</select>'+(all.length&&role()!=='CONTRACTOR'?'<button class="btn small sec" onclick="copyAlbum()">View-only link</button>':'')+'</div>';
+  h+='<div class="pchips">'+chip('','All',all.length,'#14275a')+Object.keys(PC).filter(function(k){ return cnt[k]; }).map(function(k){ return chip(k,PC[k][0],cnt[k],PC[k][1]); }).join('')+'</div>';
+  var L=all.filter(function(p){ return !PV.cat||p.cat===PV.cat; }), g={}, ord=[], put=function(k,p){ if(!g[k]){ g[k]=[]; ord.push(k); } g[k].push(p); };
+  if(PV.mode==='act'){
+    L.forEach(function(p){ put(p.code||'',p); }); var byCode={}; d.jobs.forEach(function(j){ byCode[j.code]=1; });
+    d.jobs.forEach(function(j){ if(!g[j.code]) return; h+='<div class="area" style="--a:'+(AREA_C[j.area]||'#14275a')+';display:flex;gap:10px;align-items:center"><span style="flex:1">'+esc(j.code)+' - '+esc(j.description)+' <span style="font-weight:400">('+Math.round(j.st.pct||0)+'% done)</span></span>'+phAdd(j.code)+'</div>'+phGrid(g[j.code]); });
+    var rest=[]; ord.forEach(function(k){ if(!byCode[k]) rest=rest.concat(g[k]); }); if(rest.length) h+='<div class="area">General and site photos</div>'+phGrid(rest);
+    if(up&&!PV.cat){ var no=d.jobs.filter(function(j){ return !g[j.code]&&!j.st.external&&+j.days>0; }); if(no.length) h+='<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;color:var(--navy);padding:8px 0">Activities without photos ('+no.length+')</summary>'+no.map(function(j){ return '<div class="pneed"><span class="jc" style="--a:'+(AREA_C[j.area]||'#14275a')+'">'+esc(j.code)+'</span><div>'+esc(j.description)+'</div>'+phAdd(j.code)+'</div>'; }).join('')+'</details>'; }
+  } else if(PV.mode==='date'){ L.forEach(function(p){ put(p.on,p); }); ord.forEach(function(k){ h+='<div class="area">'+dshow(k)+' <span style="font-weight:400">('+g[k].length+')</span></div>'+phGrid(g[k]); }); }
+  else Object.keys(PC).forEach(function(k){ var l=L.filter(function(p){ return p.cat===k; }); if(l.length) h+='<div class="area" style="--a:'+PC[k][1]+'">'+PC[k][0]+' <span style="font-weight:400">('+l.length+')</span></div>'+phGrid(l); });
+  if(!L.length) h+='<p class="muted">'+(all.length?'No photo of this type yet.':'No photographs yet.'+(up?' Choose a type above to add the first one.':''))+'</p>';
+  return h+'</div>';
+}
+function phView(i){
+  var p=PL_[i], d=ST.site, c=PC[p.cat], j=d.jobs.filter(function(x){ return x.code===p.code; })[0], mine=can('officer')||(can('update')&&String(p.user||'').toLowerCase()===String(ST.user.email).toLowerCase());
+  modal('<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span class="chip" style="background:'+c[1]+'">'+c[0]+'</span><button class="btn small sec" onclick="closeModal()">Close</button></div><div class="pbig">'+(p.id?'<img alt="'+esc(p.caption||c[0])+'" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w1600" onerror="this.outerHTML=\'<span>Preview is not available. Please open the original.</span>\'">':'<span>This is a link. Please open the original.</span>')+'</div>'+
+   (j?'<b>'+esc(j.code)+' - '+esc(j.description)+'</b>':'')+(p.caption?'<div>'+esc(p.caption)+'</div>':'')+'<div class="muted">Date '+dshow(p.on)+(p.place?' &middot; '+esc(p.place):'')+(p.ref?' &middot; '+(p.cat==='HIND'?'Hindrance ':'Defect ')+esc(p.ref):'')+' &middot; Added by '+esc(p.user||'-')+'</div>'+
+   '<div class="row" style="margin-top:12px"><button class="btn sec" '+(i>0?'':'disabled ')+'onclick="phView('+(i-1)+')">Previous</button><button class="btn sec" '+(i<PL_.length-1?'':'disabled ')+'onclick="phView('+(i+1)+')">Next</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(p.link)+'">Open original</a>'+(mine&&p.row?'<button class="btn sec" onclick="phForm({edit:'+i+'})">Change details</button>':'')+(p.cat==='DEF'||p.cat==='RECT'?'<button class="btn sec" onclick="closeModal();ST.tab=\'defects\';renderSite()">Go to defects</button>':'')+(p.cat==='HIND'?'<button class="btn sec" onclick="closeModal();ST.tab=\'hind\';renderSite()">Go to hindrances</button>':'')+'</div>');
+}
+/* ---------- add / change form ---------- */
+function phForm(o){
+  var e=o.edit!==undefined?PL_[o.edit]:null; PF={edit:e,cat:e?e.cat:(o.cat||'PROG'),code:e?e.code:(o.code||''),ref:e?e.ref:(o.ref||''),items:[],n:0};
+  modal('<h2>'+(e?'Change photo details':'Add photographs')+'</h2><label for="pf_c">What does the photo show?</label><select id="pf_c" onchange="PF.cat=this.value;phLink()">'+Object.keys(PC).map(function(k){ return '<option value="'+k+'"'+(k===PF.cat?' selected':'')+'>'+PC[k][0]+'</option>'; }).join('')+'</select><div id="pf_l"></div>'+
+   (e?'':'<div class="psrc"><button onclick="phPick(1)">'+ico('photos')+'<span>Take photo<small>Camera</small></span></button><button onclick="phPick(0)">'+ico('down')+'<span>Choose files<small>Gallery or files, several at once</small></span></button><button onclick="phUrl()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l3-3A4 4 0 0013 5.300l-1 1M14 10a4 4 0 00-5.700 0l-3 3A4 4 0 0011 18.700l1-1"/></svg><span>Paste link<small>Drive or Google Photos</small></span></button></div><div id="pf_u" style="display:none"><label for="pf_t">Photo links, one on each line</label><textarea id="pf_t" placeholder="https://..."></textarea><div class="muted">Set sharing to "Anyone with the link can view".</div></div><div id="pf_p" class="pprev"></div>')+
+   '<div class="row"><div><label for="pf_d">Date of photo</label><input type="date" id="pf_d" max="'+esc(ST.boot.today)+'" value="'+esc(e?e.on:ST.boot.today)+'"></div><div><label for="pf_w">Location at site (optional)</label><input id="pf_w" maxlength="120" value="'+esc(e?e.place:'')+'" placeholder="e.g. tank pit, north side"></div></div><label for="pf_n">Note (optional)</label><input id="pf_n" maxlength="250" value="'+esc(e?e.caption:'')+'">'+
+   '<div id="pf_e" class="err" role="alert"></div><div class="row" style="margin-top:14px"><button class="btn" id="pf_g" onclick="phSave()">Save</button>'+(e?'<button class="btn sec" style="color:var(--red)" onclick="phRemove()">Remove photo</button>':'')+'<button class="btn sec" onclick="closeModal()">Cancel</button></div>');
+  $('modal').onclick=null; phLink();
+}
+function phLink(){
+  var d=ST.site,h=''; PF.code=$('pf_a')?v('pf_a'):PF.code;
+  if(PF.cat==='DEF'||PF.cat==='RECT'){ var l=(d.defects||[]).filter(function(x){ return x.status!=='Cancelled'; }); h=l.length?'<label for="pf_r">Which defect?</label><select id="pf_r"><option value="">-- select --</option>'+l.map(function(x){ return '<option value="'+esc(x.id)+'"'+(x.id===PF.ref?' selected':'')+'>'+esc((x.code?x.code+' - ':'')+String(x.defect).slice(0,60)+' ('+x.status+')')+'</option>'; }).join('')+'</select>':'<p class="muted" style="margin:10px 0 4px">No defect is recorded for this site yet.</p>'; if(PF.cat==='DEF'&&!PF.edit) h+='<button class="btn small sec" style="margin-top:8px" onclick="addDefect()">Record a new defect with photo</button>'; }
+  else if(PF.cat==='HIND'){ var q=d.hind||[]; h=q.length?'<label for="pf_r">Which hindrance?</label><select id="pf_r"><option value="">-- select --</option>'+q.map(function(x){ return '<option value="'+esc(x.id)+'"'+(x.id===PF.ref?' selected':'')+'>'+esc(dshow(x.from)+' to '+dshow(x.to)+' - '+x.cause)+'</option>'; }).join('')+'</select>':'<p class="muted" style="margin:10px 0 4px">No hindrance is recorded for this site yet.</p>'; if(!PF.edit) h+='<button class="btn small sec" style="margin-top:8px" onclick="addHind()">Enter a new hindrance with photo</button>'; }
+  else { var ar={},ao=[]; d.jobs.filter(function(j){ return j.st.external||+j.days>0; }).forEach(function(j){ if(!ar[j.area]){ ar[j.area]=[]; ao.push(j.area); } ar[j.area].push(j); }); h='<label for="pf_a">Activity</label><select id="pf_a"><option value="">General site photo (no activity)</option>'+ao.map(function(a){ return '<optgroup label="'+esc(a)+'">'+ar[a].map(function(j){ return '<option value="'+esc(j.code)+'"'+(j.code===PF.code?' selected':'')+'>'+esc(j.code+' - '+String(j.description).slice(0,60))+'</option>'; }).join('')+'</optgroup>'; }).join('')+'</select>'; if(PF.cat==='HOLD') h+='<div class="muted" style="margin-top:4px">Use this for work that will be covered later: reinforcement, leak test, earthing, buried pipes and cables.</div>'; }
+  $('pf_l').innerHTML=h;
+}
+function phUrl(){ var u=$('pf_u'); u.style.display=u.style.display==='none'?'':'none'; if(u.style.display==='') $('pf_t').focus(); }
+function phPick(cam){ var i=document.createElement('input'); i.type='file'; i.accept='image/*'; if(cam) i.setAttribute('capture','environment'); else i.multiple=true; i.style.display='none'; document.body.appendChild(i); i.onchange=function(){ var big=0; [].forEach.call(i.files,function(f){ if(f.size>25*1024*1024){ big++; return; } if(PF.items.length<20) PF.items.push({f:f,k:++PF.n,u:URL.createObjectURL(f)}); }); i.remove(); phPrev(); if(big) showErr('pf_e',big+' file(s) are larger than 25 MB and were left out.'); }; i.click(); }
+function phPrev(){ var b=$('pf_p'); if(!b) return; b.innerHTML=PF.items.map(function(x){ return '<div><img alt="" src="'+x.u+'"><button aria-label="Remove this photo" onclick="phDrop('+x.k+')">&times;</button></div>'; }).join(''); $('pf_g').textContent=PF.items.length?'Save '+PF.items.length+' photo'+(PF.items.length>1?'s':''):'Save'; }
+function phDrop(k){ PF.items=PF.items.filter(function(x){ return x.k!==k; }); phPrev(); }
+function phShrink(f){ return new Promise(function(ok,no){ var raw=function(){ var r=new FileReader(); r.onload=function(){ ok([String(r.result).split(',')[1],f.type||'image/jpeg',f.name||'photo.jpg']); }; r.onerror=function(){ no(new Error('Could not read the photo.')); }; r.readAsDataURL(f); }, u=URL.createObjectURL(f), im=new Image(); im.onload=function(){ try{ var s=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height); var q=c.toDataURL('image/jpeg',.8); URL.revokeObjectURL(u); ok([q.split(',')[1],'image/jpeg',(f.name||'photo').replace(/\.[^.]+$/,'')+'.jpg']); }catch(e){ raw(); } }; im.onerror=raw; im.src=u; }); }
+function phUp(f,cat){ return phShrink(f).then(function(a){ return api('apiUploadTicket',ST.token,ST.siteId,cat).then(function(t){ return fetch(t.url,{method:'POST',body:JSON.stringify({ticket:t.ticket,b64:a[0],filename:a[2],mime:a[1]})}); }).then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw new Error(r.error||'Upload failed'); return r.url; }); }); }
+function phSave(){
+  var F=PF, g=$('pf_g'), o={cat:F.cat,code:$('pf_a')?v('pf_a'):'',ref:$('pf_r')?v('pf_r'):'',on:v('pf_d'),caption:v('pf_n'),place:v('pf_w')}; showErr('pf_e','');
+  if((F.cat==='DEF'||F.cat==='RECT')&&!o.ref) return showErr('pf_e','Please select the defect.'); if(F.cat==='HIND'&&!o.ref) return showErr('pf_e','Please select the hindrance.');
+  if(!o.on||o.on>ST.boot.today) return showErr('pf_e','Please enter the photo date. It cannot be in the future.');
+  if(F.edit){ g.disabled=true; return api('apiEditPhoto',ST.token,ST.siteId,F.edit.row,F.edit.link,o).then(function(d){ closeModal(); refreshSite(d); toast('Photo details saved'); }).catch(function(e){ g.disabled=false; showErr('pf_e',e); }); }
+  var urls=v('pf_t').split(/\s+/).filter(String); if(urls.some(function(u){ return !/^https:\/\//.test(u); })) return showErr('pf_e','Each link must start with https://');
+  if(!F.items.length&&!urls.length) return showErr('pf_e','Please take a photo, choose files or paste a link.');
+  if(F.items.length+urls.length>20) return showErr('pf_e','Please add up to 20 photos at a time.');
+  g.disabled=true; var box=$('modal'), fold={DEF:'defect',RECT:'defect',HIND:'hindrance',TEST:'test'}[F.cat]||'photos', todo=F.items.filter(function(x){ return !x.url; }), i=0;
+  function next(){ if(i>=todo.length) return Promise.resolve(); g.textContent='Uploading '+(i+1)+' of '+todo.length+'...'; var x=todo[i++]; return phUp(x.f,fold).then(function(u){ x.url=u; return next(); }); }
+  next().then(function(){ g.textContent='Saving...'; o.links=F.items.map(function(x){ return x.url; }).concat(urls); return api('apiAddPhotos',ST.token,ST.siteId,o); }).then(function(d){
+    F.items.forEach(function(x){ URL.revokeObjectURL(x.u); }); if($('modal')===box) closeModal(); refreshSite(d); toast(o.links.length+' photo'+(o.links.length>1?'s':'')+' saved'); phAfter(F.cat,o);
+  }).catch(function(e){ var up=F.items.filter(function(x){ return x.url; }).length; g.disabled=false; g.textContent='Try again'; showErr('pf_e',(e.message||e)+(up?' '+up+' photo(s) are already uploaded and will not be uploaded again.':'')); });
+}
+/* the next natural step after saving */
+function phAfter(cat,o){
+  var d=ST.site, k=-1; d.jobs.forEach(function(j,i){ if(j.code===o.code) k=i; }); var j=d.jobs[k], x=(d.defects||[]).filter(function(q){ return q.id===o.ref; })[0];
+  if((cat==='PROG'||cat==='DONE')&&j&&!j.st.external&&!j.actualFinish) modal('<h2>Photos saved</h2><p>'+esc(j.code)+' - '+esc(j.description)+' is recorded as <b>'+Math.round(j.st.pct||0)+'%</b> done. Update the progress also?</p><div class="row"><button class="btn" onclick="editJob('+k+')">Update progress</button><button class="btn sec" onclick="closeModal()">Not now</button></div>');
+  else if(cat==='DEF'&&x&&x.status==='Open'&&can('update')) modal('<h2>Photos saved</h2><p>Send this defect to the contractor now? The mail carries the photos and a view-only link that needs no login.</p><div class="row">'+sendBtn('defect1','Send to contractor','',x.id)+'<button class="btn sec" onclick="copyAlbum(\''+esc(x.id)+'\')">Copy photo link</button><button class="btn sec" onclick="closeModal()">Not now</button></div>');
+  else if(cat==='RECT'&&x&&x.status==='Open') modal('<h2>Photos saved</h2><p>This defect is still open. Mark it as rectified and send it for verification?</p><div class="row"><button class="btn" onclick="rectDefect(\''+esc(x.id)+'\')">Mark as rectified</button><button class="btn sec" onclick="closeModal()">Not now</button></div>');
+}
+function phRemove(){ if(!confirm('Remove this photo from RO-PACE? The file stays in Google Drive.')) return; api('apiEditPhoto',ST.token,ST.siteId,PF.edit.row,PF.edit.link,{remove:1}).then(function(d){ closeModal(); refreshSite(d); toast('Photo removed'); }).catch(function(e){ showErr('pf_e',e); }); }
+/* photo strip inside a defect or hindrance card */
+function phStrip(ref,cat){ var l=allPhotos(ST.site).filter(function(p){ return p.ref===ref; }); return '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">'+l.map(function(p){ return '<a class="pmini" target="_blank" rel="noopener" href="'+esc(p.link)+'" title="'+esc(PC[p.cat][0]+' '+dshow(p.on))+'" style="--c:'+PC[p.cat][1]+'">'+pIco(p.cat)+(p.id?'<img loading="lazy" alt="'+esc(PC[p.cat][0])+'" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(p.id)+'&sz=w200" onerror="this.remove()">':'')+'</a>'; }).join('')+phAdd('',cat,ref)+'</div>'; }
+
+function copyText(t,msg){ var f=function(){ modal('<h2>Photo link</h2><p class="muted">View only. No login is needed.</p><input id="cp_i" readonly value="'+esc(t)+'"><div class="row" style="margin-top:12px"><a class="btn wa" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg+' '+t)+'">Send on WhatsApp</a><a class="btn sec" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(t)+'">Open</a><button class="btn sec" onclick="closeModal()">Close</button></div>'); $('cp_i').select(); }; f(); if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast('Link copied'); },function(){}); }
+function copyAlbum(ref){ api('apiAlbum',ST.token,ST.siteId,ref||'*').then(function(u){ copyText(u,'Site photographs, '+ST.site.site['RO Name']+':'); }).catch(function(e){ toast(e.message); }); }
 
 /* ============ start ============ */
 startApp(); setTimeout(checkVer,800);
@@ -1563,7 +1671,7 @@ function uploadFile(cat,cb){
 }
 function uploadAppend(cat,id){ uploadFile(cat,function(u){ var e=$(id); if(e) e.value=(e.value?e.value+"\n":"")+"Document: "+u; toast("Uploaded and added to details"); }); }
 function uploadInto(cat,id){ uploadFile(cat,function(u){ var e=$(id); if(e) e.value=u; toast('Uploaded. Now tap Save.'); }); }
-function photoUpload(i){ var j=ST.site.jobs[i]; uploadFile('photos',function(u){ api('apiAddPhotoLink',ST.token,ST.siteId,j.code,u,'').then(function(d){ closeModal(); refreshSite(d); toast('Photo uploaded and saved'); }).catch(function(e){ showErr('je',e); }); }); }
+function photoUpload(i){ phForm({code:ST.site.jobs[i].code}); }
 function tmRep(id,which){ TM.rep={id:id,which:which}; modal('<div class="tm"><h3 style="margin-top:0">Upload test report</h3><label>Link to the report (Google Drive / PDF link, starting with https://)</label><button class="btn sec" type="button" onclick="uploadInto(&quot;test&quot;,&quot;tm_l&quot;)">Upload report file</button> <div class="muted" style="margin:6px 0">or paste a link below</div><input id="tm_l" placeholder="https://drive.google.com/..."><label>Result in short (e.g. avg 28-day strength 27.5 N/mm2, pass)</label><input id="tm_r"><div id="tm_err" style="color:#c00000;margin:8px 0"></div><button class="btn" onclick="tmRepSave()">Save report</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>'); }
 function tmRepSave(){ api('apiAddTestReport',ST.token,ST.siteId,TM.rep.id,TM.rep.which,($('tm_l')||{}).value,($('tm_r')||{}).value,'').then(function(r){ closeModal(); TM.d=r; tmPaint(); toast('Report saved and linked to the final bill documents'); }).catch(function(e){ showErr('tm_err',e); }); }
 function tmLabs(){ var admin=(tmRole()==='ADMIN'||tmRole()==='OFFICER'); var h='<div class="tm"><h3 style="margin-top:0">Lab register</h3><div style="font-size:13px">Only labs listed here (or NIT / IIT / government colleges) can be used. NABL has no public list service, so verify each new lab on the NABL site using its certificate number, then add it here. <a href="'+esc(TM.d.nabl)+'" target="_blank">NABL verify</a> · <a href="'+esc(TM.d.nablDir)+'" target="_blank">NABL lab search</a></div>';

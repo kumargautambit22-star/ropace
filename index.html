@@ -15,7 +15,7 @@ header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-it
 header .t{font-weight:bold;font-size:17px;flex:1}
 header .t small{font-weight:normal;opacity:.8;font-size:12px;display:block}
 header button{background:transparent;border:1px solid #ffffff66;color:#fff;padding:6px 10px;border-radius:6px;font-size:13px}
-main{max-width:1100px;margin:0 auto;padding:12px 16px 60px}
+main{max-width:1240px;margin:0 auto;padding:12px 16px 60px}
 .card{background:var(--card);border-radius:10px;box-shadow:0 1px 3px #0001;padding:14px;margin-bottom:12px}
 h2{font-size:18px;margin:4px 0 10px}h3{font-size:15px;margin:14px 0 8px;color:var(--navy)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
@@ -98,6 +98,74 @@ footer.site{max-width:1100px;margin:0 auto;padding:6px 16px 28px;text-align:cent
 .apv-go{color:#c00000;font-size:12px;font-weight:bold;margin-top:2px}
 @keyframes apvflash{0%,100%{background:#fff3f3;box-shadow:0 0 0 0 #c0000055}50%{background:#ffe0e0;box-shadow:0 0 0 6px #c0000022}}
 @keyframes apvblink{0%,100%{opacity:1}50%{opacity:.15}}
+/* ===== v36 colour design ===== */
+:root{--navy:#14275a;--orange:#f37022;--bg:#eef2f9;--ink:#1a2238;--mute:#5b6680;--line:#dfe5ef;--green:#1f8a3b;--amber:#c77700;--red:#c81e1e;--blue:#1f7ae0;--teal:#0f9d94;--violet:#7a4fd6;--pink:#d63a78;--gold:#d49a00;--sky:#0a8fb8;--tab:#14275a}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--bg)}
+header{background:var(--navy);border-bottom:4px solid var(--orange);box-shadow:0 4px 16px #14275a40;overflow:hidden}
+header:before{content:"";position:absolute;right:0;top:0;bottom:0;width:300px;background:linear-gradient(118deg,transparent 0 24%,#1f4fa3 24.3% 60%,#0f9d94 60.3%);z-index:0}
+header>*{position:relative;z-index:1}
+header button{background:#ffffff1f;border:1px solid #ffffff80;border-radius:9px;min-height:36px;cursor:pointer}
+header button:hover{background:#ffffff3d}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #f3702299;outline-offset:2px}
+.card{border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 10px #14275a12;padding:16px}
+.card>h3:first-child{display:flex;align-items:center;gap:9px;font-size:16px}
+.card>h3:first-child:before{content:"";flex:0 0 7px;height:20px;border-radius:4px;background:var(--tab)}
+.kpis{gap:12px}
+.kpi{--k:#1f7ae0;border:0;border-radius:16px;background:#eaf1fc;background:color-mix(in srgb,var(--k) 13%,#fff);box-shadow:none;padding:14px 14px 12px 20px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--k)}
+.kpi .v{font-size:22px;white-space:nowrap;color:var(--k);font-variant-numeric:tabular-nums;line-height:1.15}.kpi .l{color:#3f4a63;font-size:12.5px}
+.kpi:nth-child(7n+2){--k:#7a4fd6}.kpi:nth-child(7n+3){--k:#0f9d94}.kpi:nth-child(7n+4){--k:#e0702a}.kpi:nth-child(7n+5){--k:#d63a78}.kpi:nth-child(7n+6){--k:#0a8fb8}.kpi:nth-child(7n){--k:#a87900}
+.tabs{border:0;gap:8px;padding:4px 2px 8px;margin:4px 0 10px;scrollbar-width:thin}
+.tabs button{--c:var(--navy);display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 32%,#fff);color:var(--c);border-radius:12px;padding:9px 13px;margin:0;font-weight:600;min-height:42px;cursor:pointer}
+.tabs button:hover{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.tabs button.on{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.tabs svg,.btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){.tabs{flex-wrap:wrap}}
+.btn{border-radius:11px;padding:10px 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px}
+.btn.small{min-height:34px;padding:6px 11px;font-size:12.5px}
+.btn.sec{border-color:#b9c4db;color:var(--navy)}
+.btn.send{background:#0b8078}.btn.dl{background:var(--violet)}
+.btn.wa{background:#178a45}
+.row>.btn{flex:0 1 auto;min-width:0}
+th{background:var(--tab)}
+.area{--a:#14275a;background:#e8eef9;background:color-mix(in srgb,var(--a) 15%,#fff);color:var(--a);border-left:6px solid var(--a);border-radius:8px;padding:8px 12px;margin-top:14px}
+.job{border-radius:10px;padding:10px 8px}.job:hover{background:#f5f8fd}
+.job .c{width:auto;min-width:42px;text-align:center;color:#fff;background:var(--a,#14275a);border-radius:8px;padding:5px 6px;font-size:13px}
+.chip{padding:4px 11px}
+.bar{height:10px;border-radius:8px}
+input,select,textarea{border-radius:10px;border-color:#b9c4db;min-height:42px}input[type=checkbox],input[type=radio]{min-height:0;width:auto}
+.modal{background:#0b1638a6}.modal .box h2:first-child{color:var(--navy)}
+.toast{background:var(--navy);bottom:auto;top:14px;z-index:70;border-radius:12px;padding:12px 18px;box-shadow:0 8px 28px #0b163866}
+.loading{height:4px;z-index:60}
+/* home */
+.hero{background:var(--navy);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-60px;top:-60px;bottom:-60px;width:46%;background:linear-gradient(118deg,transparent 0 22%,#1f4fa3 22.3% 56%,#0f9d94 56.3%)}
+.hero>*{position:relative}.hero h2{font-size:23px;margin:0 0 4px}.hero p{margin:0;color:#dbe6fb;max-width:56ch;line-height:1.5}
+.hero .hbtn{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.hero .btn{background:#fff;color:var(--navy)}.hero .btn.o{background:var(--orange);color:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-bottom:14px}
+.scard{--h:var(--green);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px #14275a12;display:flex;flex-direction:column}
+.scard:hover{box-shadow:0 8px 24px #14275a26}
+.scard .hd{background:var(--h);color:#fff;padding:12px 15px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.scard .hd b{font-size:15.5px;line-height:1.3}.scard .hd small{display:block;opacity:.92;font-size:12px;margin-top:2px}
+.scard .hd .tag{background:#fff;color:var(--h);font-weight:700;border-radius:20px;padding:3px 11px;font-size:12px;white-space:nowrap}
+.scard .bd{display:flex;gap:14px;padding:14px 15px 8px;align-items:center}
+.scard .facts{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;font-size:12px;color:var(--mute)}
+.scard .facts b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.scard .ft{padding:4px 15px 14px;display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.sendbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:#e6f5f4;border:1px solid #9fd6d1;border-radius:14px;padding:11px 13px;margin-bottom:12px}
+.sendbar b{color:#0b6f69;flex:1 1 170px;font-size:14px}
+.mailto{background:#f3f6fb;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.6;margin:8px 0;overflow-wrap:anywhere}
+.mailpre{border:1px solid var(--line);border-radius:12px;padding:12px;max-height:38vh;overflow:auto;font-size:13px}
+.login{border-top:0;padding:0;overflow:hidden;border-radius:20px;box-shadow:0 14px 40px #14275a2e}
+.login .lt{background:var(--navy);color:#fff;text-align:center;padding:24px 20px 20px;border-bottom:5px solid var(--orange);position:relative;overflow:hidden}
+.login .lt:before{content:"";position:absolute;right:-20px;top:0;bottom:0;width:46%;background:linear-gradient(118deg,transparent 0 22%,#1f4fa3 22.3% 56%,#0f9d94 56.3%)}
+.login .lt>*{position:relative}.login .lt img{background:#fff;border-radius:14px;padding:7px;height:66px}
+.login .lb{padding:20px 22px 22px}
+@media(max-width:600px){.sendbar b{flex:1 1 100%}.sendbar .btn{flex:1 1 44%;padding:8px 9px;font-size:13px}main{padding:12px 12px 60px}.hero{padding:17px 15px;border-radius:16px}.scard .bd{gap:11px}.job{flex-wrap:wrap}.job .s{min-width:0;margin-left:50px;text-align:left}.job .d{flex:1 1 70%}.modal .box .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.sendbar,.hero .hbtn{display:none!important}}
 </style>
 </head>
 <body>
@@ -113,7 +181,7 @@ function esc(s){ return String(s===undefined||s===null?'':s).replace(/&/g,'&amp;
 function dshow(s){ if(typeof s==='number'&&isFinite(s)) s=new Date(s*864e5).toISOString().slice(0,10); if(!s) return '-'; var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return esc(s); return m[3]+'-'+m[2]+'-'+m[1].slice(2); }
 function dnum(s){ var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):null; }
 function money(n){ n=Math.round(+n||0); return 'Rs. '+n.toLocaleString('en-IN'); }
-function toast(t){ var d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(function(){ d.remove(); },3500); }
+function toast(t){ [].forEach.call(document.querySelectorAll('.toast'),function(x){ x.remove(); }); var d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(function(){ d.remove(); },3500); }
 var busy=0; function load(on){ busy+=on?1:-1; var l=document.querySelector('.loading'); if(busy>0&&!l){ l=document.createElement('div'); l.className='loading'; document.body.appendChild(l);} if(busy<=0&&l) l.remove(); }
 /* If this page is opened from an outside web address (not from script.google.com),
    paste the RO-PACE web app link (ending in /exec) between the quotes below. */
@@ -156,13 +224,11 @@ function showErr(id,e){ var el=$(id); if(el) el.textContent=e.message||e; else t
 
 /* ============ login ============ */
 function viewLogin(msg){
-  $('app').innerHTML='<header><div class="t">RO-PACE<small>Site RO Work Monitoring</small></div></header>'+
-  '<main><div class="card login"><div style="text-align:center;margin-bottom:8px"><img src="'+LOGO+'" alt="IndianOil" onerror="this.remove()" style="height:60px;margin-bottom:6px"><div style="font-size:28px;font-weight:bold;color:var(--navy);letter-spacing:1.5px">RO-PACE</div><div class="muted">Site RO Work Monitoring &middot; Begusarai Divisional Office</div></div><h2>Log in</h2>'+
-  '<label>E-mail</label><input id="em" type="email" autocomplete="username">'+
-  '<label>PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password">'+
-  '<div style="margin-top:14px"><button class="btn" id="lb" onclick="doLogin()" style="width:100%">Log in</button></div>'+
-  '<div id="le" class="err">'+esc(msg||'')+'</div><p class="muted">Forgot PIN? <a href="#" onclick="forgotPin();return false">Send me a new PIN by e-mail</a> (type your e-mail above first).</p></div></main>';
-  $('pin').onkeydown=function(e){ if(e.key==='Enter') doLogin(); };
+  $('app').innerHTML='<main style="padding-top:20px"><div class="card login"><div class="lt"><img src="'+LOGO+'" alt="IndianOil" onerror="this.remove()"><div style="font-size:30px;font-weight:700;margin-top:8px">RO-PACE</div><div style="font-size:13px;color:#dbe6fb">Site RO Work Monitoring<br>Begusarai Divisional Office</div></div><div class="lb"><form onsubmit="doLogin();return false">'+
+  '<label for="em">E-mail (login ID)</label><input id="em" type="email" autocomplete="username">'+
+  '<label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password">'+
+  '<div style="margin-top:16px"><button class="btn" id="lb" type="submit" style="width:100%;min-height:48px;font-size:16px">Log in</button></div></form>'+
+  '<div id="le" class="err" role="alert">'+esc(msg||'')+'</div><p class="muted" style="font-size:13px">Forgot PIN? <a href="#" onclick="forgotPin();return false">Send me a new PIN by e-mail</a> (type your e-mail above first).</p></div></div></main>';
 }
 function forgotPin(){
   api('apiForgotPin',$('em').value).then(function(){ $('le').style.color='var(--green,#2e7d32)'; $('le').textContent='If this e-mail is registered, a new PIN has been sent to it. Please check your inbox (also Spam).'; }).catch(function(e){ $('le').style.color=''; showErr('le',e); });
@@ -280,7 +346,7 @@ function staleHome(){
   return '<div class="card" style="border-left:5px solid var(--red)"><b style="color:var(--red)">'+l.length+' activit'+(l.length===1?'y is':'ies are')+' not updated although the date has passed</b><div style="margin-top:6px">'+Object.keys(by).map(function(id){ return '<a href="#" onclick="ST.tab=\'work\';openSite(\''+id+'\');return false" style="margin-right:14px"><b>'+esc(by[id].ro)+'</b>: '+by[id].n+'</a>'; }).join('')+'</div></div>';
 }
 /* ===== MIS report types ===== */
-var MIS_REPS=[['prog','Project progress'],['exec','Executive summary'],['cause','Delay build-up vs contract'],['delay','Delay analysis'],['look','Look-ahead 14 days'],['pend','Pending activities'],['upd','Update compliance'],['reg','Hindrance & defect register'],['fin','Financial exposure'],['mtest','Material tests'],['agency','Approved agencies']];
+var MIS_REPS=[['prog','Project progress'],['exec','Executive summary'],['cause','Delay build-up vs contract'],['delay','Delay analysis'],['look','Look-ahead 14 days'],['pend','Pending activities'],['chart','Bar chart'],['upd','Update compliance'],['reg','Hindrance & defect register'],['fin','Financial exposure'],['mtest','Material tests'],['agency','Approved agencies']];
 function misChips(cur,list,fn){ return '<div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">'+list.map(function(x){ return '<button class="btn small '+(x[0]===cur?'':'sec')+'" onclick="'+fn+'(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'; }
 function misHead(d,title){ return '<div class="printhead"><img src="'+LOGO+'" alt="" style="height:46px;vertical-align:middle;margin-right:10px"><b style="font-size:16px">Indian Oil Corporation Limited - Marketing Division, Begusarai Divisional Office</b><br>'+esc(title)+' - '+esc(d.site['RO Name'])+' (as on '+dshow(ST.boot.today)+')</div>'; }
 function misBar(rows,col){ var mx=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([1])); return rows.map(function(r){ return '<div style="margin:6px 0"><div style="font-size:12px">'+esc(r[0])+' - <b>'+r[1]+' d</b></div><div style="background:#e8ecf3;border-radius:6px;height:14px"><div style="width:'+Math.round(r[1]/mx*100)+'%;background:'+(D_COL[r[0]]||col||'var(--red)')+';height:14px;border-radius:6px;min-width:4px"></div></div></div>'; }).join(''); }
@@ -442,7 +508,7 @@ function misAgencyHtml(x){
   }).catch(function(e){ var el=document.getElementById('misag'); if(el) el.innerHTML='<div class="card">Could not load the list: '+esc(e.message||String(e))+'</div>'; }); },0);
   return '<div id="misag"><div class="card">Loading approved agencies...</div></div>';
 }
-function misBody(d){ var k=ST.misRep||'prog'; return ({prog:misProgress,exec:misExec,delay:misDelay,cause:misCause,look:misLook,pend:misPending,upd:misUpd,reg:misReg,fin:misFin,mtest:misMtest,agency:misAgency}[k]||misProgress)(d); }
+function misBody(d){ var k=ST.misRep||'prog'; return ({prog:misProgress,exec:misExec,delay:misDelay,cause:misCause,look:misLook,pend:misPending,upd:misUpd,reg:misReg,fin:misFin,mtest:misMtest,agency:misAgency,chart:misChart}[k]||misProgress)(d); }
 /* ===== photographs in reports ===== */
 function misPhotos(d,title,max,filter,list){
   var desc={}; d.jobs.forEach(function(j){ desc[j.code]=j.description; });
@@ -463,10 +529,10 @@ function misDefPhotos(d){
 function setMis(k){ ST.misRep=k; renderSite(); }
 function tMis(d){
   var L=MIS_REPS.filter(function(x){ return x[0]!=='fin'||can('officer'); });
-  return misChips(ST.misRep||'prog',L,'setMis')+'<div class="toolbar noprint"><button class="btn" onclick="misXls()">Download Excel</button><button class="btn sec" onclick="window.print()">Print / Save as PDF</button></div><div class="mis" id="misdoc">'+misBody(d)+'</div>';
+  var k=ST.misRep||'prog', mk={look:'look',pend:'look',mtest:'tests'}[k]||'report'; return misChips(k,L,'setMis')+(k==='chart'?'':'<div class="toolbar noprint">'+dlBtn('report','Report PDF')+dlBtn('chart','Bar chart PDF')+'<button class="btn sec" onclick="misXls()">'+ico('down')+'Excel</button><button class="btn sec" onclick="window.print()">Print this page</button>'+sendBtn(mk,'Send to contractor')+'</div>')+'<div class="mis" id="misdoc">'+misBody(d)+'</div>';
 }
 /* all-sites report types */
-var MISALL_REPS=[['contract','Contract-wise progress'],['delay','Delay analysis (all sites)'],['upd','Update compliance (all sites)'],['mtest','Material tests (all sites)'],['agency','Approved agencies']];
+var MISALL_REPS=[['contract','Contract-wise progress'],['chart','Bar chart (all sites)'],['delay','Delay analysis (all sites)'],['upd','Update compliance (all sites)'],['mtest','Material tests (all sites)'],['agency','Approved agencies']];
 function setMisAll(k){ ST.misAllRep=k; misAll(); }
 function misAll(){
   var b=ST.boot, k=ST.misAllRep||'contract', S=b.sites.filter(function(x){ return x.status==='Active'; }), body='';
@@ -480,7 +546,7 @@ function misAll(){
     var l=staleAll();
     body=wrap('<div class="card"><h3 style="margin-top:0">Portal updates overdue</h3>'+misTable(S.map(function(x){ return [esc(x.roName),esc(x.contractor||'-'),(x.stale||[]).length?'<b style="color:var(--red)">'+x.stale.length+'</b>':'0',esc((x.stale||[]).map(function(r){ return r.code; }).join(', ')||'-')]; }),['Site','Contractor','Activities not updated','Which'])+'</div>'+(l.length?'<div class="card"><h3 style="margin-top:0">Details</h3>'+staleTable(l,true)+'</div>':''));
   }
-  if(k==='mtest') body=wrap(misMtestHtml('')); else if(k==='agency') body=wrap(misAgencyHtml('')); shell('MIS report - all sites','Management reports',misChips(k,MISALL_REPS,'setMisAll')+body,'home()');
+  if(k==='chart') body=misAllChart(S); else if(k==='mtest') body=wrap(misMtestHtml('')); else if(k==='agency') body=wrap(misAgencyHtml('')); shell('MIS report - all sites','Management reports',misChips(k,MISALL_REPS,'setMisAll')+sendBar('All sites','<button class="btn dl" onclick="getPdf(\'chart\',1)">'+ico('down')+'All bar charts PDF</button>'+(can('officer')?'<button class="btn send" onclick="sendAllAsk(\'chart\')">'+ico('mail')+'Send bar charts</button><button class="btn send" onclick="sendAllAsk(\'report\')">'+ico('mail')+'Send progress reports</button>':''))+body,'home()');
 }
 
 /* ============ home: all sites ============ */
@@ -506,7 +572,7 @@ function homeDash(all){
     return '<div style="margin:9px 0;cursor:pointer" onclick="openSite(\''+esc(x.id)+'\')"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><b>'+esc(x.roName)+'</b><span class="muted">Day '+(m.dayNo||'-')+' · '+(m.beyondEnd>0?'<b style="color:var(--red)">'+m.beyondEnd+' d beyond contractual date</b>':'<b style="color:var(--green)">within contractual date</b>')+' · '+m.slip+' d behind plan · finish '+dshow(m.forecastFinish)+' (contract end '+dshow(m.newEnd)+')</span></div>'+
       '<div class="bar" style="height:10px"><i class="blue" style="width:'+m.plannedPct+'%;opacity:.35;position:absolute"></i><i class="'+c+'" style="width:'+m.actualPct+'%;position:relative"></i></div><div class="muted" style="font-size:12px">Planned '+m.plannedPct+'% · actual '+m.actualPct+'% · '+m.lateCount+' late work(s)</div></div>'; }).join('');
   h+='<div class="card"><div class="row" style="align-items:center"><div style="flex:0 0 160px;min-width:150px;text-align:center">'+dn+'<div style="font-size:12px"><b style="color:#c00000">&#9632;</b> Red '+cnt.Red+' &nbsp;<b style="color:#b26a00">&#9632;</b> Amber '+cnt.Amber+' &nbsp;<b style="color:#2e7d32">&#9632;</b> Green '+cnt.Green+'</div></div><div style="flex:4;min-width:260px"><h3 style="margin-top:0">Site by site (worst first)</h3>'+rows+'<div class="muted" style="font-size:12px">Pale bar = planned by today, solid bar = actual. Tap a site to open it.</div></div></div></div>';
-  var rk=Object.keys(rs).sort(function(a,b){ return rs[b]-rs[a]; }), cats={};
+  h=''; var rk=Object.keys(rs).sort(function(a,b){ return rs[b]-rs[a]; }), cats={};
   rk.forEach(function(k){ var c=dCat(k==='Reason not recorded'?'':k); cats[c]=(cats[c]||0)+rs[k]; });
   var rh;
   if(rk.length){ var mx=rs[rk[0]];
@@ -542,39 +608,36 @@ function labDecide(i,ok){
   var x=((ST.boot&&ST.boot.approvals)||[])[i]; if(!x) return;
   api('apiApproveLab',ST.token,x.name,ok?'YES':'NO').then(function(){ closeModal(); toast(ok?'Agency approved':'Agency rejected'); home(); }).catch(function(e){ toast(e.message||e); });
 }
+function siteCard(x){
+  var sm=x.sm, c=HC[sm.health], id=esc(x.id), b='';
+  if(x.planName&&x.planName!=='A') b+='<span class="chip blue">Running Plan '+esc(x.planName)+'</span> ';
+  if(x.planPending) b+='<span class="chip amber">'+(can('officer')?x.planPending+' revised plan waiting for approval':'Revised plan sent for approval')+'</span> ';
+  if(x.status==='Pending Approval') b+='<span class="chip amber">Waiting for IOCL approval</span> <span class="muted">added by '+esc(x.createdBy||'-')+'</span> ';
+  if(x.status==='Rejected') b+='<span class="chip red">Rejected</span> ';
+  if(x.status==='Active'&&x.locked!=='YES') b+='<span class="chip amber">Plan not yet locked</span> ';
+  if(x.openDefects) b+='<span class="chip red">'+x.openDefects+' defect(s) to rectify'+(x.overdueDefects?', '+x.overdueDefects+' overdue':'')+'</span> ';
+  if(x.verifyDefects) b+='<span class="chip blue">'+x.verifyDefects+' rectified, to verify</span> ';
+  var f=function(v,l,col){ return '<div><b'+(col?' style="color:'+col+'"':'')+'>'+v+'</b>'+l+'</div>'; };
+  return '<div class="scard" style="--h:'+c+'" tabindex="0" role="button" aria-label="Open '+esc(x.roName)+'" onkeydown="if(event.target===this&&event.key===\'Enter\')openSite(\''+id+'\')" onclick="openSite(\''+id+'\')"><div class="hd"><div><b>'+esc(x.roName)+'</b><small>'+id+' &middot; '+esc(x.contractor||'-')+'</small></div><span class="tag">'+({Green:'On time',Amber:'Some delay',Red:'Serious delay'}[sm.health])+'</span></div>'+
+   '<div class="bd">'+ringSvg(sm.plannedPct,sm.actualPct,c)+'<div class="facts">'+f(sm.plannedPct+'%','Planned (outer ring)','#7a4fd6')+f(sm.dayNo>0?sm.dayNo:dshow(x.startDate),sm.dayNo>0?'Day today':'Start date')+f(dshow(sm.forecastFinish),'Expected finish',sm.beyondEnd>0?HC.Red:'')+f(dshow(sm.newEnd),'Contract date')+f(sm.lateCount,'Late activities',sm.lateCount?HC.Red:HC.Green)+f(sm.beyondEnd>0?sm.beyondEnd:0,'Days beyond contract',sm.beyondEnd>0?HC.Red:HC.Green)+'</div></div>'+
+   (b?'<div style="padding:0 15px 8px;line-height:2">'+b+'</div>':'')+'<div class="ft" onclick="event.stopPropagation()">'+
+   (x.status==='Pending Approval'&&can('officer')?'<button class="btn small" onclick="reviewSite(\''+id+'\',\'approve\')">Accept site</button><button class="btn small sec" onclick="reviewSite(\''+id+'\',\'reject\')">Reject</button>':
+   '<button class="btn small dl" onclick="getPdf(\'chart\',0,\''+id+'\')">'+ico('down')+'Bar chart</button>'+(can('officer')&&x.status==='Active'?'<button class="btn small send" onclick="mailOpen(\'report\',\'\',\''+id+'\')">'+ico('mail')+'Send to contractor</button>':''))+'</div></div>';
+}
 function renderHome(){
-  var b=ST.boot, s=b.sites.slice(), filt=ST.homeFilter||'Active';
+  var b=ST.boot, s=b.sites.slice(), filt=ST.homeFilter||'Active', act=s.filter(function(x){ return x.status==='Active'; });
   var shown=s.filter(function(x){ return filt==='All'||x.status===filt; });
-  shown.sort(function(a,b){ return (b.sm.slip-a.sm.slip)||(b.sm.lateCount-a.sm.lateCount); });
-  var cnt={Green:0,Amber:0,Red:0}, pend=0;
-  s.filter(function(x){ return x.status==='Active'; }).forEach(function(x){ cnt[x.sm.health]++; pend+=x.sm.pendingHindrances; });
-  var h='<div class="kpis">'+
-    kpi(s.filter(function(x){return x.status==='Active';}).length,'Active sites')+
-    kpi('<span style="color:var(--red)">'+cnt.Red+'</span>','RED: will finish after the contractual date, or badly behind')+
-    kpi('<span style="color:var(--amber)">'+cnt.Amber+'</span>','AMBER: some delay, can still finish in time')+
-    kpi('<span style="color:var(--green)">'+cnt.Green+'</span>','GREEN: on time')+
-    (can('approve')?kpi(pend,'Hindrances waiting for approval'):'')+(can('officer')?kpi('<span style="color:var(--amber)">'+s.filter(function(x){return x.status==='Pending Approval';}).length+'</span>','Sites waiting for your approval'):'')+'</div>';
-  h+=staleHome()+homeDash(b.sites); h+='<div class="noprint" style="margin:8px 0"><button class="btn" onclick="misAll()">MIS report - all sites (download / print)</button></div>';
-  h+='<div class="row" style="margin:12px 0;align-items:center"><div><select onchange="ST.homeFilter=this.value;renderHome()">'+
-     ['Active','Pending Approval','Rejected','Completed','On hold','All'].map(function(o){ return '<option'+(o===filt?' selected':'')+'>'+o+'</option>'; }).join('')+'</select></div>'+
-     '<div style="text-align:right;flex:2">'+(can('addsite')?'<button class="btn" onclick="editSite(null)">+ New site</button> ':'')+(can('admin')?'<button class="btn sec" onclick="usersView()">Users</button>':'')+'</div></div>';
-  if(!shown.length) h+='<div class="card muted">No sites to show.'+(can('addsite')?' Click "+ New site" to add one.':'')+'</div>';
-  shown.forEach(function(x){
-    var sm=x.sm;
-    var verBadge=(x.planName&&x.planName!=='A')?'<div style="margin-top:4px"><span class="chip blue">Running Plan '+esc(x.planName)+'</span></div>':'';
-    var planBadge=(x.planPending&&can('officer'))?'<div style="margin-top:4px"><span class="chip amber">'+x.planPending+' revised plan waiting for approval</span></div>':(x.planPending?'<div style="margin-top:4px"><span class="chip amber">Revised plan sent for approval</span></div>':'');
-    var stBadge=verBadge+planBadge+(x.status==='Pending Approval'?'<div style="margin-top:4px"><span class="chip amber">Waiting for IOCL approval</span> <span class="muted">added by '+esc(x.createdBy||'-')+'</span></div>':x.status==='Rejected'?'<div style="margin-top:4px"><span class="chip red">Rejected</span></div>':'');
-    var stBtn=(x.status==='Pending Approval'&&can('officer'))?'<div style="margin-top:8px" onclick="event.stopPropagation()"><button class="btn small" onclick="reviewSite(\''+esc(x.id)+'\',\'approve\')">Accept site</button> <button class="btn small sec" onclick="reviewSite(\''+esc(x.id)+'\',\'reject\')">Reject</button></div>':'';
-    h+='<div class="card site" onclick="openSite(\''+esc(x.id)+'\')"><div class="top"><div><div class="name">'+esc(x.roName)+'</div>'+stBadge+stBtn+
-       '<div class="muted">'+esc(x.id)+' · '+esc(x.contractor||'-')+' · '+esc(x.location||'')+'</div></div><span class="chip '+sm.health+'">'+sm.health+'</span></div>'+
-       '<div class="row" style="margin-top:8px"><div><div class="muted">Planned '+sm.plannedPct+'%</div><div class="bar"><i class="blue" style="width:'+sm.plannedPct+'%"></i></div>'+
-       '<div class="muted">Actual '+sm.actualPct+'%</div><div class="bar"><i class="'+(sm.gap>5?'red':'green')+'" style="width:'+sm.actualPct+'%"></i></div></div>'+
-       '<div class="muted" style="line-height:1.7">Day <b>'+(sm.dayNo||'-')+'</b> · Late jobs <b>'+sm.lateCount+'</b><br>Days beyond contractual date <b style="color:'+(sm.beyondEnd>0?'var(--red)':'var(--green)')+'">'+(sm.beyondEnd>0?sm.beyondEnd:0)+'</b> · Behind running plan <b>'+sm.slip+'</b><br>Expected finish <b>'+dshow(sm.forecastFinish)+'</b> · Contractual completion date <b>'+dshow(sm.newEnd)+'</b>'+
-       (x.locked!=='YES'?'<br><span style="color:var(--amber)">Plan not yet approved / locked</span>':'')+(x.openDefects?'<br><span style="color:var(--red)"><b>'+x.openDefects+'</b> defect(s) to rectify'+(x.overdueDefects?' ('+x.overdueDefects+' overdue)':'')+'</span>':'')+(x.verifyDefects?'<br><span style="color:var(--blue)">'+x.verifyDefects+' rectified - to verify</span>':'')+'</div></div></div>';
-  });
+  shown.sort(function(a,b){ return (b.sm.beyondEnd-a.sm.beyondEnd)||(b.sm.slip-a.sm.slip)||(b.sm.lateCount-a.sm.lateCount); });
+  var cnt={Green:0,Amber:0,Red:0}, pend=0, late=0; act.forEach(function(x){ cnt[x.sm.health]++; pend+=x.sm.pendingHindrances; late+=x.sm.lateCount; });
+  var con=role()==='CONTRACTOR', wait=s.filter(function(x){return x.status==='Pending Approval';}).length;
+  var h='<div class="hero"><h2>'+(con?'Your sites':act.length+' active site'+(act.length===1?'':'s'))+'</h2><p>'+(cnt.Red?cnt.Red+(cnt.Red===1?' site has':' sites have')+' a serious delay. ':'')+(late?late+' activities are running late.':'No activity is running late.')+' Position as on '+dshow(b.today)+'.</p><div class="hbtn">'+(can('addsite')?'<button class="btn o" onclick="editSite(null)">+ New site</button>':'')+'<button class="btn" onclick="misAll()">'+ico('mis')+'MIS, all sites</button><button class="btn" onclick="getPdf(\'chart\',1)">'+ico('down')+'All bar charts</button>'+(can('officer')?'<button class="btn" onclick="sendAllAsk(\'report\')">'+ico('mail')+'Mail all contractors</button>':'')+(can('admin')?'<button class="btn" onclick="usersView()">'+ico('contacts')+'Users</button>':'')+'</div></div>';
+  h+='<div class="kpis" style="margin-bottom:14px">'+kpi(cnt.Red,'Serious delay: will finish after the contract date, or badly behind',HC.Red)+kpi(cnt.Amber,'Some delay: can still finish in time',HC.Amber)+kpi(cnt.Green,'On time',HC.Green)+kpi(late,'Activities running late','#c9571a')+(can('approve')?kpi(pend,'Hindrances waiting for approval','#7a4fd6'):'')+(can('officer')?kpi(wait,'Sites waiting for your approval','#1f7ae0'):'')+'</div>';
+  h+='<div style="display:flex;gap:12px;align-items:center;margin:4px 0 12px"><h2 style="margin:0;flex:1">Sites</h2><select aria-label="Show sites" style="width:auto" onchange="ST.homeFilter=this.value;renderHome()">'+['Active','Pending Approval','Rejected','Completed','On hold','All'].map(function(o){ return '<option'+(o===filt?' selected':'')+'>'+o+'</option>'; }).join('')+'</select></div>';
+  h+=shown.length?'<div class="sgrid">'+shown.map(siteCard).join('')+'</div>':'<div class="card muted">No sites to show.'+(can('addsite')?' Press "+ New site" to add one.':'')+'</div>';
+  h+=staleHome()+homeDash(b.sites);
   shell('RO-PACE','Hello '+(ST.user.name||ST.user.email)+' ('+ST.user.role+')',approvalBanner()+h);
 }
-function kpi(v,l){ return '<div class="kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>'; }
+function kpi(v,l,c){ return '<div class="kpi"'+(c?' style="--k:'+c+'"':'')+'><div class="v">'+v+'</div><div class="l">'+l+'</div></div>'; }
 
 /* ============ one site ============ */
 function openSite(id){ ST.siteId=id; ST.tab=ST.tab||'summary'; api('apiSite',ST.token,id).then(function(d){ ST.site=d; renderSite(); if(role()==='TPI') stalePopup(id); }).catch(function(e){ toast(e.message); }); }
@@ -609,7 +672,7 @@ function addActForm(){
 }
 function suggestLinks(){
   var a=$('aa_area').value.trim(); if(!a) return;
-  api('apiSuggestLinks',ST.TK,ST.siteId,a,$('aa_by').value).then(function(r){
+  api('apiSuggestLinks',ST.token,ST.siteId,a,$('aa_by').value).then(function(r){
     function sel(id,list){ [].forEach.call($(id).options,function(o){ o.selected=list.some(function(x){ return x.code===o.value; }); }); }
     sel('aa_pred',r.pred); sel('aa_succ',r.succ);
     $('aa_auto').textContent='Auto-linked: starts after '+(r.pred.map(function(x){ return x.code+' ('+String(x.description).slice(0,40)+')'; }).join(', ')||'project start')+(r.succ.length?'; comes before '+r.succ.map(function(x){ return x.code; }).join(', '):'')+'. You can change the selection below.';
@@ -618,17 +681,17 @@ function suggestLinks(){
 function multiVals(id){ return [].filter.call($(id).options,function(o){ return o.selected; }).map(function(o){ return o.value; }); }
 function saveAct(){
   var f={area:$('aa_area').value,desc:$('aa_desc').value,doneBy:$('aa_by').value,days:$('aa_days').value,share:$('aa_share').value,reason:$('aa_why').value,pred:multiVals('aa_pred').join(','),succ:multiVals('aa_succ').join(',')};
-  api('apiAddActivity',ST.TK,ST.siteId,f).then(function(d){ closeModal(); refreshSite(d); }).catch(function(e){ showErr('aae',e); });
+  api('apiAddActivity',ST.token,ST.siteId,f).then(function(d){ closeModal(); refreshSite(d); }).catch(function(e){ showErr('aae',e); });
 }
 function delActForm(){
   var jobs=(ST.site.jobs||[]).filter(function(j){ return !j.actualStart && !j.actualFinish && !(j.st&&j.st.pct>0); });
   if(!jobs.length) return toast('No activity can be deleted: all have started.');
   modal('<h3>Delete activity</h3><div class="muted">Only activities that have not started can be deleted. Linked activities are re-linked automatically.</div><label>Activity</label><select id="da_code">'+actOpts(jobs)+'</select><label>Reason</label><input id="da_why" placeholder="Why should it be deleted?"><div class="err" id="dae"></div><div style="margin-top:10px"><button class="btn" onclick="doDelAct()">'+(can('officer')?'Delete activity':'Send for approval')+'</button> <button class="btn sec" onclick="closeModal()">Cancel</button></div>');
 }
-function doDelAct(){ api('apiDeleteActivity',ST.TK,ST.siteId,$('da_code').value,$('da_why').value).then(function(d){ closeModal(); refreshSite(d); }).catch(function(e){ showErr('dae',e); }); }
+function doDelAct(){ api('apiDeleteActivity',ST.token,ST.siteId,$('da_code').value,$('da_why').value).then(function(d){ closeModal(); refreshSite(d); }).catch(function(e){ showErr('dae',e); }); }
 function reviewChange(id,action){
   var rm=''; if(action==='reject'){ rm=prompt('Reason for rejecting?'); if(!rm) return; } else if(!confirm('Approve this change? Linked activities will be re-planned.')) return;
-  api('apiReviewChange',ST.TK,ST.siteId,id,action,rm).then(function(d){ refreshSite(d); }).catch(function(e){ toast(e.message); });
+  api('apiReviewChange',ST.token,ST.siteId,id,action,rm).then(function(d){ refreshSite(d); }).catch(function(e){ toast(e.message); });
 }
 function origLine(j){ if(!j.origFinish) return ''; var fc=dnum(j.actualFinish)||dnum(j.expectedFinish)||dnum(j.planFinish), of=dnum(j.origFinish), dl=(fc!==null&&of!==null)?fc-of:0; return '<div class="muted"><b>Original (contract) plan:</b> '+dshow(j.origStart)+' to '+dshow(j.origFinish)+(dl>0?' &middot; <b style="color:var(--red)">'+dl+' d beyond original</b>':(dl<0?' &middot; '+(-dl)+' d ahead of original':' &middot; on original'))+'</div>'; }
 function benchCard(d){ var sm=d.sm||{}, bd=+sm.beyondEnd>0; return '<div class="card"><b>Contract benchmark</b><div class="muted">Contractual completion date: <b>'+dshow(sm.newEnd)+'</b> ('+(d.site['Contract Days']||105)+' days). Expected finish at present pace: <b>'+dshow(sm.forecastFinish)+'</b> &middot; '+(bd?'<b style="color:var(--red)">'+sm.beyondEnd+' day(s) beyond the contractual date</b>':'within the contractual date')+'. Each activity below shows its original (contract) plan dates and the delay against them.</div></div>'; }
@@ -639,9 +702,9 @@ function renderSite(){
   var d=ST.site, s=d.site;
   var banner=s['Status']==='Pending Approval'?'<div class="card" style="border-left:5px solid var(--amber)"><b>This site is waiting for IOCL approval.</b> (added by '+esc(s['Created By']||'-')+')'+(can('officer')?'<div style="margin-top:8px"><button class="btn small" onclick="reviewSite(\''+esc(s['Site ID'])+'\',\'approve\')">Accept site</button> <button class="btn small sec" onclick="reviewSite(\''+esc(s['Site ID'])+'\',\'reject\')">Reject</button></div>':'<div class="muted">Updates can start after an IOCL officer accepts it.</div>')+'</div>':s['Status']==='Rejected'?'<div class="card" style="border-left:5px solid var(--red)"><b>This site was rejected.</b> See the History tab for the reason.</div>':'';
   banner+=planBanner(d);
-  var tabs='<div class="tabs">'+TABS.filter(function(t){ return t[0]==='admin'?can('officer'):((role()==='CONTRACTOR'&&t[0]==='history')?false:true); }).map(function(t){ return '<button class="'+(ST.tab===t[0]?'on':'')+'" onclick="ST.tab=\''+t[0]+'\';renderSite()">'+t[1]+'</button>'; }).join('')+'</div>';
+  var tabs='<div class="tabs">'+TABS.filter(function(t){ return t[0]==='admin'?can('officer'):((role()==='CONTRACTOR'&&t[0]==='history')?false:true); }).map(function(t){ return '<button class="'+(ST.tab===t[0]?'on':'')+'" style="--c:'+TAB_C[t[0]]+'" onclick="ST.tab=\''+t[0]+'\';renderSite()">'+ico(t[0])+t[1]+'</button>'; }).join('')+'</div>';
   var body={summary:tSummary,mis:tMis,work:tWork,chart:tChart,hind:tHind,defects:tDefects,tests:tTests,bill:tBill,contacts:tContacts,photos:tPhotos,history:tHistory,plan:tPlan,admin:tAdmin}[ST.tab]||tSummary;
-  shell(s['RO Name'], s['Site ID']+' · '+(s['Contractor Name']||''), banner+tabs+body(d), 'home()');
+  shell(s['RO Name'], s['Site ID']+' · '+(s['Contractor Name']||''), banner+tabs+'<div style="--tab:'+(TAB_C[ST.tab]||TAB_C.summary)+'">'+tabBar(ST.tab,d)+body(d)+'</div>', 'home()'); var on=document.querySelector('.tabs .on'); if(on&&on.scrollIntoView){ var tb=on.parentNode; tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.clientWidth/2; }
 }
 
 /* ============ management dashboard (bird's-eye view) ============ */
@@ -699,10 +762,10 @@ function dash(d){
   var fcDay=start===null?lastDay:(dnum(sm.forecastFinish)-start+1);
   var beyond=sm.beyondEnd>0, behind=sm.slip>0;
   var col=sm.health==='Red'?'var(--red)':sm.health==='Amber'?'var(--amber)':'var(--green)';
-  var head='Day <b>'+(sm.dayNo||'-')+'</b> of '+cd+'. Planned <b>'+sm.plannedPct+'%</b>, actual <b>'+sm.actualPct+'%</b>'+(sm.gap>0?' ('+sm.gap+' points behind)':' (on or ahead of plan)')+'. ';
+  var head=(sm.dayNo>0?'Day <b>'+sm.dayNo+'</b> of '+cd:'Work starts on <b>'+dshow(s['Start Date'])+'</b>')+'. Planned <b>'+sm.plannedPct+'%</b>, actual <b>'+sm.actualPct+'%</b>'+(sm.gap>0?' ('+sm.gap+' points behind)':' (on or ahead of plan)')+'. ';
   head+= beyond ? 'The contractual completion date is <b>'+dshow(sm.newEnd)+'</b>. At the present pace the work will finish on <b>'+dshow(sm.forecastFinish)+'</b> - <b style="color:var(--red)">'+sm.beyondEnd+' day(s) AFTER the contractual completion date</b>.' : 'Expected finish <b>'+dshow(sm.forecastFinish)+'</b>, within the contractual completion date ('+dshow(sm.newEnd)+')'+(behind?'; the work is running '+sm.slip+' day(s) behind its plan, so action is needed to stay in time.':'.');
   var h='<div class="card" style="border-left:6px solid '+col+'"><div class="row" style="align-items:center"><div style="flex:3;min-width:240px"><div class="muted" style="text-transform:uppercase;font-size:11px;letter-spacing:.5px">Bird\'s-eye view</div><div style="font-size:15px;line-height:1.5;margin-top:3px">'+head+'</div></div><div style="text-align:center;min-width:90px"><span class="chip '+sm.health+'" style="font-size:16px;padding:6px 16px">'+sm.health.toUpperCase()+'</span></div></div></div>';
-  h+='<div class="kpis" style="margin-bottom:12px">'+kpi((sm.dayNo||'-')+'<span class="muted"> / '+cd+'</span>','Day no. today')+kpi(sm.plannedPct+'%','Planned progress')+
+  h+='<div class="kpis" style="margin-bottom:12px">'+(sm.dayNo>0?kpi(sm.dayNo+'<span class="muted"> / '+cd+'</span>','Day no. today'):kpi(dshow(s['Start Date']),'Start date'))+kpi(sm.plannedPct+'%','Planned progress')+
     kpi('<span style="color:'+(sm.gap>5?'var(--red)':'var(--green)')+'">'+sm.actualPct+'%</span>','Actual progress')+
     kpi('<span style="color:'+(sm.beyondEnd>0?'var(--red)':'var(--green)')+'">'+(sm.beyondEnd>0?sm.beyondEnd:0)+'</span>','Days beyond contractual completion date')+kpi('<span style="color:'+(sm.slip>0?'var(--amber)':'var(--green)')+'">'+sm.slip+'</span>','Days behind running plan')+
     kpi(dshow(sm.forecastFinish),'Expected finish')+kpi(dshow(sm.newEnd),'Contractual completion date (incl. '+extra+' days extension)')+'</div>';
@@ -782,7 +845,7 @@ function tSummary(d){
     'Price discount (0.5% per week): <b>'+sm.discount.pct+'%</b> = <b>'+money(sm.discount.amount)+'</b> on work done value '+money(s['Work Done Value'])+'<br>TPI cost recovery: <b>'+money(sm.tpiRecovery)+'</b><div class="muted">Estimate only. Final figure as per approved hindrances & contract.</div></div>';
   h+='<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">Late work ('+sm.late.length+')</h3><div style="text-align:right;flex:2">'+
      (can('update')?'<button class="btn wa small" onclick="waOpen()">WhatsApp message</button> <button class="btn sec small" onclick="waCopy()">Copy text</button> ':'')+
-     (can('officer')?'<button class="btn sec small" onclick="previewAlert()">Preview e-mail</button> <button class="btn small" onclick="sendAlert()">Approve and send to contractor</button>':'')+'</div></div>';
+     (sm.late.length?sendBtn('late','Send late-work notice','small'):'')+'</div></div>';
   if(!sm.late.length) h+='<p class="ok">No work is late. Good progress.</p>';
   else h+='<div class="scroll"><table><tr><th>No.</th><th>Work</th><th>Days late</th><th>Delays whole project?</th><th>Status</th></tr>'+
     sm.late.map(function(j){ return '<tr><td><b>'+esc(j.code)+'</b></td><td>'+esc(j.description)+'</td><td><b style="color:'+(j.impact>0?'var(--red)':'var(--amber)')+'">'+j.delay+'</b></td><td>'+(j.impact>0?'<b style="color:var(--red)">YES</b>':'No')+'</td><td>'+esc(j.status)+'</td></tr>'; }).join('')+'</table></div>';
@@ -811,9 +874,9 @@ function tWork0(d){
   var h='<div class="card"><div class="muted">Tap a work to '+(can('update')?'update progress, dates, reason for delay & photos.':'see details.')+'</div>';
   var area=null;
   d.jobs.forEach(function(j,i){
-    if(j.area!==area){ area=j.area; h+='<div class="area">'+esc(area)+'</div>'; }
+    if(j.area!==area){ area=j.area; h+='<div class="area" style="--a:'+(AREA_C[area]||'#14275a')+'">'+esc(area)+'</div>'; }
     var st=j.st;
-    h+='<div class="job" onclick="editJob('+i+')"><div class="c">'+esc(j.code)+'</div><div class="d">'+esc(j.description)+
+    h+='<div class="job" style="--a:'+(AREA_C[j.area]||'#14275a')+'" onclick="editJob('+i+')"><div class="c">'+esc(j.code)+'</div><div class="d">'+esc(j.description)+
        origLine(j)+'<div class="muted">Revised plan: '+dshow(j.planStart)+' to '+dshow(j.planFinish)+(j.actualStart?' · Actual: '+dshow(j.actualStart)+' to '+dshow(j.actualFinish):'')+'</div>'+
        (st.status!=='Not needed'&&!st.external?'<div class="bar" style="max-width:260px"><i class="'+st.colour+'" style="width:'+st.pct+'%"></i></div>':'')+'</div>'+
        '<div class="s"><span class="chip '+st.colour+'">'+esc(st.status)+'</span>'+(st.delay>0?'<div class="muted" style="margin-top:3px">'+st.delay+' days late</div>':'')+'</div></div>';
@@ -843,7 +906,7 @@ function editJob(i){
      (ro?'':'<button class="btn" onclick="saveJob('+i+')">Save</button>')+
      (can('update')&&!ext?'<button class="btn sec" onclick="addDefect(\''+esc(j.code)+'\')">Record defect</button>':'')+
      (ro||ext?'':'<button class="btn sec" onclick="photoUpload('+i+')">Add photo</button><button class="btn sec" onclick="photoLink('+i+')">Paste photo link</button>')+
-     '<button class="btn sec" onclick="closeModal()">Close</button></div>';
+     (ext?'':sendBtn('job','Send to contractor','',j.code))+'<button class="btn sec" onclick="closeModal()">Close</button></div>';
   modal(h);
 }
 function v(id){ var e=$(id); return e?e.value:''; }
@@ -880,7 +943,7 @@ function tDefects(d){
   var cnt=function(s){ return ds.filter(function(x){ return x.status===s; }).length; }, od=ds.filter(function(x){ return x.overdue>0; }).length;
   var h='<div class="card"><h3 style="margin-top:0">Defective work</h3><div class="muted">Record any defective or non-conforming work. The contractor is reminded every working day until the rectification is recorded here, and the TPI / officer then verifies and closes it.</div>'+
    '<div class="kpis" style="margin-top:10px">'+kpi('<span style="color:var(--red)">'+cnt('Open')+'</span>','Pending rectification')+kpi(od,'Overdue')+kpi(cnt('Rectified'),'Rectified - to verify')+kpi(cnt('Closed'),'Closed')+'</div>'+
-   '<div class="row" style="margin-top:10px">'+(can('update')?'<button class="btn" onclick="addDefect()">+ Record defect</button>':'')+(can('officer')?'<button class="btn sec" onclick="sendDefRem()">Send reminder now</button>':'')+'</div></div>';
+   '<div class="row" style="margin-top:10px">'+(can('update')?'<button class="btn" onclick="addDefect()">+ Record defect</button>':'')+''+'</div></div>';
   if(!ds.length) return h+'<div class="card muted">No defect recorded for this site.</div>';
   ds.forEach(function(x){
     var i=esc(x.id), btn='';
@@ -953,15 +1016,15 @@ function ganttSvg(d,only){
   var svg='<svg width="'+Wt+'" height="'+H+'" style="font-family:Arial;font-size:11px">';
   for(var w=0; w*7<maxD; w++){ svg+='<rect x="'+(L+w*7*W)+'" y="0" width="'+(7*W)+'" height="'+H+'" fill="'+(w%2?'#f7f8fb':'#fff')+'"/><text x="'+(L+w*7*W+2)+'" y="12" fill="#1f3864" font-weight="bold">W'+(w+1)+'</text><text x="'+(L+w*7*W+2)+'" y="24" fill="#667085" font-size="10">'+dmon(start+w*7)+'</text>'; }
   var ce=dnum(s['Contract End']), ne=dnum(s['New End Date']), fc=dnum(d.sm.forecastFinish);
-  if(ce) svg+='<line x1="'+(x(ce)+W)+'" x2="'+(x(ce)+W)+'" y1="28" y2="'+H+'" stroke="#f37022" stroke-width="2"/><text x="'+(x(ce)+W+2)+'" y="38" fill="#f37022">Contract end '+dmon(ce)+'</text>';
+  if(ce) svg+='<line x1="'+(x(ce)+W)+'" x2="'+(x(ce)+W)+'" y1="28" y2="'+H+'" stroke="#f37022" stroke-width="2"/><text x="'+(x(ce)+W-3)+'" y="36" text-anchor="end" fill="#b34a00">Contract end '+dmon(ce)+'</text>';
   if(ne&&ne!==ce) svg+='<line x1="'+(x(ne)+W)+'" x2="'+(x(ne)+W)+'" y1="28" y2="'+H+'" stroke="#7030a0" stroke-dasharray="4"/>';
   if(fc&&fc>(ne||ce||0)) svg+='<line x1="'+(x(fc)+W)+'" x2="'+(x(fc)+W)+'" y1="28" y2="'+H+'" stroke="#c00000" stroke-width="2" stroke-dasharray="6 3"/><text x="'+(x(fc)+W-4)+'" y="50" text-anchor="end" fill="#c00000">Expected finish '+dmon(fc)+'</text>';
   idx.forEach(function(i,r){
     var j=jobs[i], y=T+4+r*rowH, ps=dnum(j.planStart), pf=dnum(j.planFinish), st=j.st;
-    svg+='<text x="4" y="'+(y+12)+'" fill="#1d2433">'+esc(j.code)+' '+esc(String(j.description).slice(0,(window.innerWidth<600?20:32)))+'</text>';
+    svg+='<text x="4" y="'+(y+12)+'" fill="#1d2433"><tspan font-weight="bold" fill="'+(AREA_C[j.area]||'#14275a')+'">'+esc(j.code)+'</tspan> '+esc(String(j.description).slice(0,(window.innerWidth<600?20:32)))+'</text>';
     if(st.external){ svg+='<rect x="'+(x(pf)+1)+'" y="'+(y+3)+'" width="10" height="10" transform="rotate(45 '+(x(pf)+6)+' '+(y+8)+')" fill="'+(j.actualFinish?'#2e7d32':'#7030a0')+'"/>'; }
     else if(+j.days!==0){
-      svg+='<rect x="'+x(ps)+'" y="'+(y+2)+'" width="'+((pf-ps+1)*W)+'" height="7" fill="#9dc3e6" rx="2"/>';
+      svg+='<rect x="'+x(ps)+'" y="'+(y+2)+'" width="'+((pf-ps+1)*W)+'" height="7" fill="'+(AREA_C[j.area]||'#1f7ae0')+'" opacity=".55" rx="2"/>';
       var as=dnum(j.actualStart), af=dnum(j.actualFinish), ae=af||today;
       if(as){ var col=st.delay>0?(st.impact>0?'#c00000':'#b26a00'):'#2e7d32';
         svg+='<rect x="'+x(as)+'" y="'+(y+10)+'" width="'+(Math.max(1,ae-as+1)*W)+'" height="7" fill="'+col+'" rx="2"/>'; }
@@ -973,9 +1036,9 @@ function ganttSvg(d,only){
   if(today>=start) svg+='<line x1="'+(x(today)+W/2)+'" x2="'+(x(today)+W/2)+'" y1="28" y2="'+H+'" stroke="#e1b000" stroke-width="2"/><text x="'+(x(today)+4)+'" y="'+(H-4)+'" fill="#a07c00">Today '+dmon(today)+'</text>';
   return svg+'</svg>';
 }
-function ganttLegend(){ return '<div class="legend"><span><i style="background:#9dc3e6"></i>Planned</span><span><i style="background:#2e7d32"></i>Actual - on time</span><span><i style="background:#b26a00"></i>Actual - late (has spare days)</span><span><i style="background:#c00000"></i>Actual - late, delays project</span><span><i style="border:1px dashed #c00000;background:#fff"></i>Forecast if not recovered</span><span><i style="background:#7030a0"></i>IOCL / LOI Holder item</span><span><i style="background:#e1b000"></i>Today</span></div>'; }
+function ganttLegend(){ return '<div class="legend"><span><i style="background:linear-gradient(90deg,#1f7ae0,#7a4fd6,#d63a78);opacity:.6"></i>Planned (colour of the work area)</span><span><i style="background:#2e7d32"></i>Actual - on time</span><span><i style="background:#b26a00"></i>Actual - late (has spare days)</span><span><i style="background:#c00000"></i>Actual - late, delays project</span><span><i style="border:1px dashed #c00000;background:#fff"></i>Forecast if not recovered</span><span><i style="background:#7030a0"></i>IOCL / LOI Holder item</span><span><i style="background:#e1b000"></i>Today</span></div>'; }
 function tChart(d){
-  return '<div class="card">'+ganttLegend()+'<div class="muted" style="margin-top:6px">Week headings show the date each week starts (counted from the start date). <b>Tap any activity</b> to see its planned and actual duration and how it affects the project.</div><div class="scroll" style="margin-top:8px">'+ganttSvg(d)+'</div></div>';
+  return chartBar()+'<div class="card"><h3 style="margin-top:0">Bar chart: planned and actual</h3>'+ganttLegend()+'<div class="muted" style="margin-top:6px">Week headings show the date each week starts (counted from the start date). <b>Tap any activity</b> to see its planned and actual duration and how it affects the project.</div><div class="scroll" style="margin-top:8px">'+ganttSvg(d)+'</div></div>';
 }
 function barInfo(i){
   var d=ST.site, j=d.jobs[i], st=j.st, today=dnum(ST.boot.today), start=dnum(d.site['Start Date']), sm=d.sm;
@@ -1010,7 +1073,7 @@ function barInfo(i){
   } else eff='No delay. '+(af?'Completed.':'Running as planned.');
   h+='<div class="card" style="margin:10px 0 0;border-left:5px solid '+(st.impact>0?'var(--red)':st.delay>0?'var(--amber)':'var(--green)')+'"><b>Effect on the project</b><div style="margin-top:4px">'+eff+'</div></div>';
   if(j.delayReason||j.delayAnalysis) h+='<div class="muted" style="margin-top:8px"><b>Reason for delay:</b> '+esc(j.delayReason||'-')+(j.delayAnalysis?'<br>'+esc(j.delayAnalysis):'')+'</div>';
-  h+='<div style="margin-top:12px"><button class="btn sec" onclick="closeModal()">Close</button>'+(can('update')?' <button class="btn" onclick="closeModal();editJob('+i+')">Update this work</button>':'')+'</div>';
+  h+='<div style="margin-top:12px"><button class="btn sec" onclick="closeModal()">Close</button>'+(can('update')?' <button class="btn" onclick="closeModal();editJob('+i+')">Update this work</button>':'')+(ext?'':' '+sendBtn('job','Send to contractor','',j.code))+'</div>';
   modal(h);
 }
 
@@ -1255,8 +1318,86 @@ function saveUser(){
 }
 function resetPin(email){ if(!confirm('Make a new PIN for '+email+'?')) return; api('apiResetPin',ST.token,email).then(function(r){ alert('New PIN for '+email+': '+r.pin+'\n(Also e-mailed.)'); }).catch(function(e){ toast(e.message); }); }
 
+
+/* ============ v36: colours, icons, PDF download, instant mail to contractor ============ */
+var AREA_C={'Start-up':'#0f9d94','Tanks':'#1f7ae0','Sales Building':'#7a4fd6','Canopy':'#c9571a','DU Area':'#d63a78','Electrical':'#a87900','Drains & Culvert':'#0a8fb8','Driveway':'#5a6b85','Finishing':'#2a8a45','IOCL / LOI Holder items':'#7030a0'};
+var ICO={summary:'M3 12l9-8 9 8M6 10v10h12V10',mis:'M5 20V10M12 20V4M19 20v-7',work:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',chart:'M4 5h9M7 10h11M5 15h8M10 20h10',hind:'M12 4l9 16H3zM12 10v4M12 17h.01',defects:'M12 3l8 4v5c0 5-3.500 8-8 9-4.500-1-8-4-8-9V7zM9.500 9.500l5 5M14.500 9.500l-5 5',tests:'M9 3h6M10 3v6l-5 10a1.500 1.500 0 001.400 2h11.200A1.500 1.500 0 0019 19L14 9V3M8 15h8',bill:'M6 3h9l4 4v14H6zM9 12h7M9 16h7M14 3v5h5',contacts:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',photos:'M4 7h4l2-3h4l2 3h4v12H4zM12 16a3 3 0 100-6 3 3 0 000 6z',history:'M12 7v5l3 2M4 12a8 8 0 108-8 8 8 0 00-7 4M5 4v4h4',plan:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',admin:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100',mail:'M3 6h18v12H3zM3 7l9 7 9-7',down:'M12 4v11M7 11l5 5 5-5M4 20h16'};
+var TAB_C={summary:'#1f4fa3',mis:'#7a4fd6',work:'#1f7ae0',chart:'#0b8078',hind:'#a87900',defects:'#c81e1e',tests:'#0a7ca0',bill:'#2a8a45',contacts:'#4556c9',photos:'#d63a78',history:'#5a6b85',plan:'#c9571a',admin:'#3f4a63'};
+function ico(n){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ICO[n]||'')+'"/></svg>'; }
+var HC={Green:'#1f8a3b',Amber:'#b86e00',Red:'#c81e1e'};
+function ringSvg(p,a,c){ function r(R,v,col){ var C=2*Math.PI*R; return '<circle cx="50" cy="50" r="'+R+'" fill="none" stroke="#e4e9f2" stroke-width="9"/><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*Math.min(100,v)/100)+' '+C+'" transform="rotate(-90 50 50)"'+(v>0?'':' opacity="0"')+'/>'; }
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="Planned '+p+' percent, actual '+a+' percent" style="width:104px;height:104px;flex:none">'+r(44,p,'#7a4fd6')+r(32,a,c)+'<text x="50" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="'+c+'">'+Math.round(a)+'%</text><text x="50" y="64" text-anchor="middle" font-size="9" fill="#5b6680">actual</text></svg>'; }
+
+/* ---------- PDF and picture download ---------- */
+function saveB64(name,b64,type){ var bin=atob(b64), n=bin.length, u=new Uint8Array(n); while(n--) u[n]=bin.charCodeAt(n); saveBlob(new Blob([u],{type:type}),name); }
+function saveBlob(b,name){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },4000); }
+function getPdf(kind,all,id){ toast('Preparing the PDF...'); api('apiPdf',ST.token,all?'*':(id||ST.siteId),kind).then(function(r){ saveB64(r.name,r.b64,'application/pdf'); toast('Downloaded: '+r.name); }).catch(function(e){ toast(e.message); }); }
+function chartPng(){ var old=document.createElement('div'); old.innerHTML=ganttSvg(ST.site); var s=old.querySelector('svg'), w=+s.getAttribute('width'), h=+s.getAttribute('height'); s.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  var im=new Image(); im.onload=function(){ var k=2, c=document.createElement('canvas'); c.width=w*k; c.height=(h+44)*k; var x=c.getContext('2d'); x.scale(k,k); x.fillStyle='#fff'; x.fillRect(0,0,w,h+44); x.fillStyle='#14275a'; x.fillRect(0,0,w,36); x.fillStyle='#f37022'; x.fillRect(0,36,w,3); x.fillStyle='#fff'; x.font='bold 15px Arial'; x.fillText('Bar chart - '+ST.site.site['RO Name']+'   (as on '+dshow(ST.boot.today)+')',10,23); x.drawImage(im,0,44); c.toBlob(function(b){ saveBlob(b,'Bar_chart_'+ST.siteId+'_'+ST.boot.today+'.png'); toast('Picture downloaded'); }); }; im.onerror=function(){ toast('Could not make the picture. Please use the PDF.'); };
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s)); }
+
+/* ---------- send to contractor ---------- */
+function sendBtn(kind,label,cls,code){ return can('officer')?'<button class="btn send '+(cls||'')+'" onclick="event.stopPropagation();mailOpen(\''+kind+'\''+(code?',\''+esc(code)+'\'':'')+')">'+ico('mail')+esc(label)+'</button>':''; }
+function dlBtn(kind,label,cls){ return '<button class="btn dl '+(cls||'')+'" onclick="getPdf(\''+kind+'\')">'+ico('down')+esc(label)+'</button>'; }
+function sendBar(text,btns){ return btns?'<div class="sendbar noprint"><b>'+text+'</b>'+btns+'</div>':''; }
+var ML={};
+function mailOpen(kind,code,siteId){
+  ML={kind:kind,code:code||'',site:siteId||ST.siteId}; toast('Preparing the mail...');
+  api('apiContractorPreview',ST.token,ML.site,kind,{code:ML.code}).then(function(p){
+    ML.p=p; var no=!p.to.length;
+    modal('<h2>Send to contractor</h2><div class="mailto"><b>To:</b> '+esc(p.name)+(no?' <b style="color:var(--red)">- no e-mail saved</b>':' ('+esc(p.to.join(', '))+')')+'<br><b>Copy:</b> '+esc(p.cc.join(', ')||'-')+(kind==='note'?'':'<br><b>Subject:</b> '+esc(p.subject))+(p.files.length?'<br><b>Attached:</b> '+esc(p.files.join(', ')):'')+'<br><b>Login:</b> the contractor\'s ID and PIN go only in his own mail, not in the copies.</div>'+
+     '<label for="ml_em">'+(no?'Contractor e-mail (it will be saved for this site)':'Add another contractor e-mail (optional; it will be saved)')+'</label><input id="ml_em" type="email" placeholder="name@example.com">'+
+     (kind==='note'?'<label for="ml_sb">Subject</label><input id="ml_sb" maxlength="120">':'')+
+     '<label for="ml_nt">'+(kind==='note'?'Message':'Your message (optional)')+'</label><textarea id="ml_nt"></textarea>'+
+     (p.html?'<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;color:var(--navy)">See the mail</summary><div class="mailpre" style="margin-top:8px">'+p.html+'</div></details>':'')+
+     '<div id="ml_err" class="err" role="alert"></div><div class="row" style="margin-top:14px"><button class="btn send" id="ml_go" onclick="mailSend()">'+ico('mail')+'Send now</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
+    if(no) $('ml_em').focus();
+  }).catch(function(e){ toast(e.message); });
+}
+function mailSend(){
+  var em=v('ml_em').trim(), go=$('ml_go'); showErr('ml_err','');
+  if(!ML.p.to.length&&!em) return showErr('ml_err','Please enter the contractor e-mail.');
+  if(ML.kind==='note'&&v('ml_nt').trim().length<5) return showErr('ml_err','Please write the message.');
+  go.disabled=true; go.textContent='Sending...';
+  api('apiSendContractor',ST.token,ML.site,ML.kind,{code:ML.code,email:em,note:v('ml_nt'),subject:v('ml_sb')}).then(function(m){ closeModal(); toast(m); if(ST.siteId===ML.site&&ST.site) api('apiSite',ST.token,ST.siteId).then(function(d){ ST.site=d; }).catch(function(){}); })
+   .catch(function(e){ go.disabled=false; go.innerHTML=ico('mail')+'Send now'; showErr('ml_err',e); });
+}
+function sendAllAsk(kind){ var n=ST.boot.sites.filter(function(x){ return x.status==='Active'; }); modal('<h2>Send to all contractors</h2><p>Each contractor gets only the '+(kind==='chart'?'bar chart':'progress report and bar chart')+' of his own site, with his login ID and PIN. The site engineer, Engineer-in-Charge and TPI get a copy.</p><ul>'+n.map(function(x){ return '<li>'+esc(x.roName)+' - '+esc(x.contractor||'-')+'</li>'; }).join('')+'</ul><div id="sa" class="err"></div><div class="row"><button class="btn send" id="sag">'+ico('mail')+'Send '+n.length+' mails now</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
+  $('sag').onclick=function(){ $('sag').disabled=true; $('sag').textContent='Sending...'; api('apiSendAll',ST.token,kind).then(function(l){ modal('<h2>Result</h2>'+misTable(l.map(function(r){ return [esc(r.site),'<b style="color:var(--'+(r.ok?'green':'red')+')">'+esc(r.msg)+'</b>']; }),['Site','Mail'])+'<div style="margin-top:12px"><button class="btn sec" onclick="closeModal()">Close</button></div>'); }).catch(function(e){ showErr('sa',e); $('sag').disabled=false; $('sag').textContent='Try again'; }); }; }
+function conMsg(){ modal('<h2>Write to the site engineer</h2><p class="muted">Your message goes by e-mail to the site engineer, with a copy to the Engineer-in-Charge and the TPI.</p><label for="cm_s">Subject</label><input id="cm_s" maxlength="100"><label for="cm_t">Message</label><textarea id="cm_t"></textarea><div id="cm_e" class="err"></div><div class="row" style="margin-top:12px"><button class="btn send" id="cm_g">'+ico('mail')+'Send now</button><button class="btn sec" onclick="closeModal()">Cancel</button></div>');
+  $('cm_g').onclick=function(){ $('cm_g').disabled=true; api('apiContractorMsg',ST.token,ST.siteId,v('cm_s'),v('cm_t')).then(function(m){ closeModal(); toast(m); }).catch(function(e){ $('cm_g').disabled=false; showErr('cm_e',e); }); }; }
+/* send bar shown on top of each tab */
+function tabBar(t,d){
+  var o=can('officer'), S=sendBtn;
+  if(role()==='CONTRACTOR') return t==='chart'||t==='mis'||t==='summary'?sendBar('Your site documents',(t==='chart'?'':dlBtn('chart','Bar chart PDF'))+dlBtn('report','Progress report PDF')+'<button class="btn send" onclick="conMsg()">'+ico('mail')+'Write to site engineer</button>'):'';
+  var T={summary:['Mail the contractor now',(d.sm.late.length?S('late','Send late-work notice'):'')+S('report','Send progress report')+S('note','Write a message')+S('login','Send login details')],
+   work:['Work due and pending',S('look','Send 14-day work list')+(d.sm.late.length?S('late','Send late-work notice'):'')],
+   hind:['Hindrance position',d.hind.length?S('hind','Send to contractor'):''],
+   defects:['Defects to be rectified',(d.defects||[]).some(function(x){ return x.status==='Open'; })?S('defects','Send defect notice now'):''],
+   tests:['Test reports not yet uploaded',S('tests','Send pending list')],bill:['Final bill documents not yet submitted',S('bill','Send pending list')],
+   contacts:['Contractor login',S('login','Send login ID and PIN')+S('note','Write a message')],
+   plan:['Bar chart of the running plan',S('chart','Send bar chart to contractor')],admin:['Completion date and extension',S('ext','Send to contractor')]}[t];
+  var h=T&&o?sendBar(T[0],T[1]):''; if(t==='plan') h+='<div class="toolbar noprint">'+dlBtn('chart','Download bar chart PDF')+'</div>'; return h;
+}
+function chartBar(){ return '<div class="toolbar noprint">'+dlBtn('chart','Download PDF')+'<button class="btn sec" onclick="chartPng()">'+ico('down')+'Download picture</button>'+sendBtn('chart','Send to contractor')+'</div>'; }
+function misChart(d){ return misHead(d,'Bar chart')+chartBar()+'<div class="card"><h3 style="margin-top:0">Bar chart: planned and actual</h3>'+ganttLegend()+'<div class="scroll" style="margin-top:8px">'+ganttSvg(d)+'</div></div>'; }
+
+/* ---------- opened from the mail: log in without typing the PIN ---------- */
+function linkLogin(k){ if(!k) return false; viewLogin('Logging you in...'); api('apiLinkLogin',k).then(function(r){ ST.token=r.token; ST.user=r.user; try{ localStorage.setItem('ropace_token',r.token); }catch(e){} home(); }).catch(function(e){ showErr('le',e); }); return true; }
+function startApp(){ var m=/[#&?]k=([\w.\-]+)/.exec(location.hash+' '+location.search); if(m){ try{ history.replaceState(null,'',location.pathname); }catch(e){} return linkLogin(m[1]); }
+  var go=function(){ if(ST.token) home(); else viewLogin(); };
+  try{ if(window.google&&google.script&&google.script.url){ google.script.url.getLocation(function(l){ var k=l&&l.parameter&&l.parameter.k; if(k){ try{ google.script.history.replace(null,{}); }catch(e){} linkLogin(k); } else go(); }); return; } }catch(e){} go(); }
+function misAllChart(S){
+  var L=S.filter(function(x){ return dnum(x.startDate)!==null; }), T=dnum(ST.boot.today), lo=T, hi=T; if(!L.length) return '<div class="card muted">No active site.</div>';
+  L.forEach(function(x){ lo=Math.min(lo,dnum(x.startDate)); hi=Math.max(hi,dnum(x.sm.newEnd)||0,dnum(x.sm.forecastFinish)||0); }); lo-=3; hi+=5; var X=function(n){ return (n-lo)*100/(hi-lo); }, months='', m=lo;
+  while(m<hi){ var dt=new Date(m*864e5), nx=Math.round(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+1,1)/864e5), e=Math.min(nx,hi); months+='<div style="width:'+(X(e)-X(m))+'%;background:'+(dt.getUTCMonth()%2?'#1f4fa3':'#0b8078')+';color:#fff;font-size:12px;font-weight:600;padding:5px 0;text-align:center;overflow:hidden;white-space:nowrap">'+(e-m>9?MON[dt.getUTCMonth()]+' '+String(dt.getUTCFullYear()).slice(2):'&nbsp;')+'</div>'; m=nx; }
+  return '<div class="card" id="misdoc"><h3 style="margin-top:0">Contract period, progress and expected finish of each site</h3><div style="display:flex;border-radius:8px;overflow:hidden;margin:10px 0 6px">'+months+'</div>'+L.map(function(x){ var q=x.sm, c=HC[q.health], a=dnum(x.startDate), n=dnum(q.newEnd), f=dnum(q.forecastFinish);
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="ST.tab=\'chart\';openSite(\''+esc(x.id)+'\')"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px"><b>'+esc(x.roName)+'</b><span class="muted">planned '+q.plannedPct+'%, actual <b style="color:'+c+'">'+q.actualPct+'%</b>, '+q.lateCount+' late'+(q.beyondEnd>0?', <b style="color:var(--red)">'+q.beyondEnd+' d beyond contract</b>':'')+'</span></div><div style="position:relative;height:22px;margin-top:6px"><div style="position:absolute;left:'+X(a)+'%;width:'+(X(n)-X(a))+'%;top:2px;height:18px;border-radius:9px;background:#c9d8f0;overflow:hidden"><div style="width:'+q.actualPct+'%;height:100%;background:'+c+'"></div></div>'+(f>n?'<div style="position:absolute;left:'+X(n)+'%;width:'+(X(f)-X(n))+'%;top:2px;height:18px;background:#fbe3e3;border:1.5px dashed #c81e1e"></div>':'')+'<div style="position:absolute;left:'+X(T)+'%;top:-3px;bottom:-3px;width:2px;background:#d49a00"></div></div></div>'; }).join('')+
+   '<div class="legend" style="margin-top:10px"><span><i style="background:#c9d8f0"></i>Contract period</span><span><i style="background:#1f8a3b"></i>Work done (colour shows the site status)</span><span><i style="border:1.5px dashed #c81e1e"></i>Expected overrun</span><span><i style="background:#d49a00"></i>Today</span></div></div>';
+}
+
 /* ============ start ============ */
-if(ST.token) home(); else viewLogin();
+startApp();
 </script>
 <style id="ropwa-css">
 #instsheet{position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.28);padding:16px;font-family:Arial,Helvetica,sans-serif;color:#1d2433;display:none;max-width:460px;margin:0 auto}

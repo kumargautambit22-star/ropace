@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSO indent monitor</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#02164f;background:#fff}
+main{max-width:520px;margin:12vh auto;padding:0 20px}
+h1{font-size:32px;margin:0 0 12px}
+button{font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:6px;background:#f37022;color:#02164f;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>BSO indent monitor</h1>
+<p id="msg">Opening the portal...</p>
+<p><button id="again" hidden>Try again</button></p>
+</main>
+<script>
+/*
+ Front door for the BSO indent monitor.
+ It asks the Apps Script web app for the portal page through doPost and shows it here.
+ Every request is sent without any Google sign-in (credentials: 'omit'), so the
+ number or order of Google accounts in the browser cannot break it.
+ Sign-in stays as before: email address and 8-digit PIN, checked by the server.
+ This file holds no data, names or PINs.
+*/
+{
+  const EXEC = 'https://script.google.com/macros/s/AKfycbzDI3HiqBhHOxtIxRIx9gj0Rua_TKPnt7b4jfUdJPW4wnkYjbcKujMDRskyfx6mQYj2/exec';
+
+  // The same code runs here and again inside the portal page, so that google.script.run exists there.
+  const SHIM = function (EXEC) {
+    const call = async (fn, args) => {
+      let r;
+      try {
+        r = await fetch(EXEC, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify([fn, args]),
+          credentials: 'omit',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+      } catch (e) {
+        throw new Error('No internet, or the portal server could not be reached. Try again.');
+      }
+      if (!r.ok) throw new Error('The portal server did not answer (' + r.status + '). Try again.');
+      let j;
+      try { j = await r.json(); } catch (e) { throw new Error('The portal server sent an answer that could not be read. Try again.'); }
+      if (j && 'err' in j) throw new Error(j.err);
+      return j ? j.ok : null;
+    };
+    const runner = (ok, no) => new Proxy({}, {
+      get: (_, k) => {
+        if (k === 'withSuccessHandler') return (f) => runner(f, no);
+        if (k === 'withFailureHandler') return (f) => runner(ok, f);
+        if (k === 'withUserObject') return () => runner(ok, no);
+        if (typeof k !== 'string') return undefined;
+        return (...a) => { call(k, a).then((v) => ok && ok(v), (e) => no && no(e)); };
+      }
+    });
+    window.google = window.google || {};
+    window.google.script = { run: runner(), host: { close() {}, setHeight() {}, setWidth() {} } };
+    window.__bsoCall = call;
+  };
+  SHIM(EXEC);
+
+  const $ = (i) => document.getElementById(i);
+  const open = async () => {
+    $('again').hidden = true;
+    $('msg').textContent = 'Opening the portal...';
+    try {
+      const html = await window.__bsoCall('page', []);
+      if (typeof html !== 'string' || html.indexOf('<html') < 0) throw new Error('The portal page could not be loaded. Try again.');
+      const inject = '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+        '<script>(' + SHIM.toString() + ')(' + JSON.stringify(EXEC) + ');<\/script>';
+      const page = html.replace(/<head[^>]*>/i, (m) => m + inject);
+      document.open();
+      document.write(page);
+      document.close();
+    } catch (e) {
+      $('msg').textContent = (e && e.message) || 'The portal could not be opened. Try again.';
+      $('again').hidden = false;
+    }
+  };
+  $('again').addEventListener('click', open);
+  open();
+}
+</script>
+</body>
+</html>
